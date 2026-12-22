@@ -1,0 +1,140 @@
+
+/* ==============================
+   SIDEBAR ORGANIZER
+================================ */
+
+.sidebar {
+  background: linear-gradient(
+    180deg,
+    #76563F 0%,
+    #604632 100%
+  );
+
+  min-height: calc(100vh - 75px);
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 28px 20px;
+  box-sizing: border-box;
+}
+
+/* ==============================
+   NAVIGAZIONE
+================================ */
+
+.sidebar .nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #E9DFCE;
+  padding: 14px 15px;
+
+  border-radius: 9px;
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+
+  text-decoration: none;
+
+  transition: all 0.25s ease;
+}
+
+/* Indicatore laterale */
+
+.nav-indicator {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background-color: #C8B79F;
+
+  opacity: 0.6;
+  transition: all 0.25s ease;
+}
+
+/* ==============================
+   HOVER
+================================ */
+
+.sidebar .nav-link:hover {
+  background-color: rgba(245, 240, 231, 0.10);
+  color: #FFFFFF;
+
+  padding-left: 19px;
+}
+
+.sidebar .nav-link:hover .nav-indicator {
+  opacity: 1;
+  background-color: #FFFFFF;
+}
+
+/* ==============================
+   VOCE ATTIVA
+================================ */
+
+.sidebar .nav-link.active {
+  background-color: #F5F0E7;
+  color: #493729;
+
+  font-weight: 650;
+
+  box-shadow: 0 3px 10px rgba(40, 25, 15, 0.10);
+}
+
+.sidebar .nav-link.active .nav-indicator {
+  background-color: #80634D;
+
+  opacity: 1;
+  width: 7px;
+  height: 7px;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .sidebar .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .sidebar .nav-link {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+}
+:host {
+  display: block;
+  height: 100%;
+  background: #604632;
+}
+
+.sidebar {
+  min-height: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #76563F 0%,
+    #604632 100%
+  );
+}

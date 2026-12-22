@@ -1,0 +1,926 @@
+
+/* ==============================
+   STRUTTURA GENERALE
+================================ */
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background-color: #F5F0E7;
+  font-family: 'Segoe UI', sans-serif;
+  color: #493729;
+}
+
+/* ==============================
+   MENU LATERALE
+================================ */
+
+.sidebar {
+  width: 260px;
+  background-color: #493729;
+  color: #F5F0E7;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+/* LOGO */
+
+.logo {
+  margin-bottom: 55px;
+  padding-left: 12px;
+}
+
+.logo h2 {
+  font-size: 27px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  display: block;
+  font-size: 12px;
+  color: #C8B79F;
+  margin-top: 7px;
+}
+
+/* NAVIGAZIONE */
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar nav a {
+  text-decoration: none;
+  color: #E9DFCE;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background-color: #76563F;
+  color: #FFFFFF;
+}
+
+/* LOGOUT */
+
+.logout {
+  margin-top: auto;
+  padding: 13px;
+  border: 1px solid #C8B79F;
+  border-radius: 10px;
+  background: transparent;
+  color: #F5F0E7;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout:hover {
+  background-color: #76563F;
+}
+
+/* ==============================
+   CONTENUTO PRINCIPALE
+================================ */
+
+.main-content {
+  flex: 1;
+  padding: 45px;
+  min-width: 0;
+}
+
+/* HEADER */
+
+.main-content header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.main-content header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.main-content header p {
+  color: #8B7866;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+/* ==============================
+   RIEPILOGO
+================================ */
+
+.riepilogo {
+  margin-top: 40px;
+}
+
+.riepilogo > h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #493729;
+}
+
+/* CONTENITORE CARD */
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+
+.dashboard-card {
+  background-color: #FFFFFF;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(73, 55, 41, 0.07);
+  border: 1px solid #E9DFCE;
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.card-icon {
+  font-size: 25px;
+  color: #76563F;
+}
+
+.dashboard-card h2 {
+  font-size: 27px;
+  color: #493729;
+  margin: 10px 0;
+}
+
+.card-description {
+  color: #8B7866;
+  font-size: 13px;
+}
+
+.card-info {
+  color: #76563F;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* ==============================
+   CARD TIMBRATURA
+================================ */
+
+.timbratura-card {
+  background-color: #E9DFCE;
+}
+
+/* ==============================
+   CARD RIEPILOGO TIMBRATURE
+================================ */
+
+/* Disposizione delle due colonne */
+
+.riepilogo-contenuto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 40px;
+  width: 100%;
+}
+
+/* Colonna sinistra */
+
+.riepilogo-sinistra {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* Colonna destra */
+
+.riepilogo-destra {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 25px;
+}
+
+/* STATO PRESENZA */
+
+.riepilogo-destra .stato-presenza {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+/* Dipendente in servizio */
+
+.badge-in-servizio {
+  background-color: #DDEBDD;
+  color: #386641;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Dipendente fuori servizio */
+
+.badge-fuori-servizio {
+  background-color: #F0E1D5;
+  color: #80563D;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ORE LAVORATE */
+
+.riepilogo-ore {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  margin: 15px 0;
+}
+
+.riepilogo-ore span {
+  font-size: 0.9rem;
+  color: #806b5c;
+}
+
+.riepilogo-ore strong {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #493729;
+}
+
+/* DATA */
+
+.data-attuale {
+  margin: 0 0 15px;
+}
+
+/* OROLOGIO */
+
+.orologio {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #654936;
+  letter-spacing: 2px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+
+/* PULSANTE TIMBRATURA */
+
+.btn-timbratura {
+  display: block;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin-top: 18px;
+  padding: 13px;
+  background-color: #80634D;
+  color: #FFFFFF;
+  border: 1px solid #80634D;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-timbratura:hover {
+  background-color: #5A4030;
+  border-color: #5A4030;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(90, 64, 48, 0.20);
+}
+
+.btn-timbratura:active {
+  transform: translateY(0);
+}
+
+/* ==============================
+   FILTRI DATA
+================================ */
+
+.filtro-data {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  max-width: 280px;
+}
+
+.filtro-data label {
+  font-weight: 600;
+  color: #5b4032;
+}
+
+.filtro-data input {
+  border: 1px solid #c8b6a6;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background-color: #fffdf9;
+  color: #5b4032;
+}
+
+.filtro-data input:focus {
+  border-color: #8b6248;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 98, 72, 0.15);
+}
+
+/* ==============================
+   PROGRESS BAR
+================================ */
+
+.progress-container {
+  width: 100%;
+  height: 8px;
+  background-color: #E9DFCE;
+  border-radius: 10px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background-color: #76563F;
+  border-radius: 10px;
+}
+
+/* ==============================
+   CARD PRINCIPALE PRESENZE
+================================ */
+
+.card-presenze {
+  margin-top: 35px;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #493729, #76563F);
+  color: #F5F0E7;
+  box-shadow: 0 8px 25px rgba(73, 55, 41, 0.16);
+}
+
+/* HEADER PRESENZE */
+
+.presenze-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.sottotitolo {
+  color: #C8B79F;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.presenze-header h2 {
+  font-size: 23px;
+  margin: 7px 0 0;
+}
+
+/* STATO PRESENZE */
+
+.stato-presenza {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 30px;
+  background: rgba(245, 240, 231, 0.13);
+  font-size: 13px;
+}
+
+.pallino {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #C8B79F;
+}
+
+/* CONTENUTO PRESENZE */
+
+.presenze-contenuto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+
+/* ORE LAVORATE */
+
+.ore-lavorate {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ore-lavorate > span {
+  color: #E9DFCE;
+  font-size: 14px;
+}
+
+.ore-lavorate h3 {
+  font-size: clamp(38px, 5vw, 58px);
+  margin: 12px 0;
+  font-weight: 700;
+}
+
+.ore-lavorate h3 span {
+  font-size: 22px;
+  color: #C8B79F;
+}
+
+.ore-lavorate p {
+  color: #C8B79F;
+  font-size: 13px;
+}
+
+/* CRONOLOGIA */
+
+.cronologia {
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(245, 240, 231, 0.10);
+}
+
+.cronologia h3 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+.evento-timbratura {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(245, 240, 231, 0.15);
+}
+
+.evento-timbratura:last-child {
+  border-bottom: none;
+}
+
+.icona-evento {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.entrata {
+  background: rgba(200, 183, 159, 0.25);
+  color: #E9DFCE;
+}
+
+.uscita {
+  background: rgba(245, 240, 231, 0.18);
+  color: #FFFFFF;
+}
+
+.evento-timbratura div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.evento-timbratura strong {
+  font-size: 13px;
+}
+
+.evento-timbratura small {
+  color: #C8B79F;
+  font-size: 11px;
+}
+
+.orario {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* FOOTER PRESENZE */
+
+.presenze-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(245, 240, 231, 0.2);
+}
+
+.presenze-footer div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.presenze-footer div span {
+  color: #C8B79F;
+  font-size: 12px;
+}
+
+.presenze-footer div strong {
+  font-size: 14px;
+}
+
+.btn-presenza {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 10px;
+  background: #F5F0E7;
+  color: #493729;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-presenza:hover {
+  background: #C8B79F;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+  .cards-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .logo {
+    margin-bottom: 20px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar nav a {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .logout {
+    margin-top: 20px;
+  }
+
+  .main-content {
+    padding: 25px 18px;
+  }
+
+  .welcome {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 700px) {
+  .card-presenze {
+    padding: 22px;
+  }
+
+  .presenze-contenuto {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .presenze-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-presenza {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .riepilogo-contenuto {
+  position: relative;
+}
+
+  .riepilogo-sinistra {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .riepilogo-destra {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 25px;
+  padding-top: 45px;
+}
+
+/* Badge in alto a destra della card */
+.riepilogo-destra .stato-presenza {
+    position: absolute;
+    top: -105px;
+    right: 0;
+    padding: 0;
+    background: transparent;
+}
+  .riepilogo-ore {
+    align-items: flex-start;
+  }
+
+  .btn-timbratura {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ==============================
+   STILE ELEGANTE ORGANIZER
+================================ */
+
+/* Testi generali */
+.dashboard {
+  font-family: 'Segoe UI', sans-serif;
+  color: #493729;
+  letter-spacing: 0.15px;
+}
+
+/* Titolo pagina */
+.main-content header h1 {
+  font-size: 32px;
+  font-weight: 650;
+  letter-spacing: -0.7px;
+  color: #493729;
+}
+
+/* Sottotitolo pagina */
+.main-content header p {
+  color: #9A8878;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Titolo sezione */
+.riepilogo > h2 {
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  color: #493729;
+  margin-bottom: 22px;
+}
+
+/* Data */
+.data-attuale {
+  color: #9A8878;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Orologio */
+.orologio {
+  font-size: 36px;
+  font-weight: 650;
+  color: #76563F;
+  letter-spacing: 1.5px;
+}
+
+/* Etichette */
+.riepilogo-ore span {
+  color: #9A8878;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Totale ore */
+.riepilogo-ore strong {
+  color: #493729;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Filtri */
+.filtro-data label {
+  color: #66584D;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* Campi selezione */
+.filtro-data input,
+.filtro-data select {
+  font-family: inherit;
+  font-size: 14px;
+  border-color: #DED1C1;
+  border-radius: 9px;
+}
+
+/* Pulsante timbratura */
+.btn-timbratura {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* ==============================
+   FILTRI TIMBRATURE - DISPOSIZIONE ORIZZONTALE
+================================ */
+
+.filtro-data {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-end;
+  gap: 20px;
+  width: 100%;
+  max-width: none;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.seleziona-modalita {
+  flex: 0 0 220px;
+}
+
+.filtro-singolo {
+  flex: 0 0 220px;
+}
+
+.filtro-periodo {
+  display: flex;
+  flex: 1;
+  gap: 15px;
+}
+
+.filtro-data label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.filtro-data input,
+.filtro-data select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 650px) {
+  .filtro-data {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+
+  .seleziona-modalita,
+  .filtro-singolo {
+    flex-basis: auto;
+  }
+
+  .filtro-periodo {
+    flex-direction: column;
+  }
+}
+
+/* ==============================
+   HEADER E FRASE DEL GIORNO
+================================ */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 35px;
+  margin-bottom: 35px;
+}
+
+.dashboard-titolo {
+  flex-shrink: 0;
+}
+
+.frase-del-giorno {
+  width: min(460px, 55%);
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #F0E8DC, #FAF7F1);
+  border-left: 3px solid #98734F;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(73, 55, 41, 0.05);
+}
+
+.frase-intestazione {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #98734F;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.icona-frase {
+  font-size: 21px;
+}
+
+.frase-del-giorno blockquote {
+  margin: 12px 0;
+  color: #493729;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.frase-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #8B7866;
+  font-size: 11px;
+}
+
+.frase-footer a {
+  color: #805F46;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.frase-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Adattamento per schermi piccoli */
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .frase-del-giorno {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

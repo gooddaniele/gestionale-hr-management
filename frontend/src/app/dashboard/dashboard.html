@@ -1,0 +1,194 @@
+
+<div class="dashboard">
+
+  <main class="main-content">
+
+   
+<header class="dashboard-header">
+
+  <!-- Titolo della Dashboard -->
+  <div class="dashboard-titolo">
+    <h1>Dashboard</h1>
+    <p>Benvenuto in Organizer!</p>
+  </div>
+
+  <!-- Frase del giorno -->
+  @if (fraseDelGiorno) {
+    <div class="frase-del-giorno">
+
+      <div class="frase-intestazione">
+        <span>ISPIRAZIONE DEL GIORNO</span>
+        <span class="icona-frase">✦</span>
+      </div>
+
+      <blockquote>
+        “{{ fraseDelGiorno.testo }}”
+      </blockquote>
+
+      <div class="frase-footer">
+        <span>— {{ fraseDelGiorno.autore }}</span>
+
+        <a
+          [href]="fraseDelGiorno.url"
+          target="_blank"
+          rel="noopener noreferrer">
+          Scopri la citazione
+        </a>
+      </div>
+
+    </div>
+  }
+
+</header>
+
+
+    <section class="riepilogo">
+
+      <h2>La tua giornata</h2>
+
+      <app-generic-card
+        [titolo]="'Riepilogo Timbrature'"
+        [sottotitolo]="'La tua giornata lavorativa'">
+
+        <!-- Badge stato: in alto a destra -->
+        <div card-stato class="stato-presenza">
+          @if(inServizio){
+            <span class="badge-in-servizio">In Servizio</span>
+          } @else {
+            <span class="badge-fuori-servizio">Non in Servizio</span>
+          }
+        </div>
+
+        <!-- Contenuto principale: due colonne -->
+        <div class="riepilogo-contenuto">
+
+          <!-- Colonna sinistra: data e orologio -->
+          <div class="riepilogo-sinistra">
+
+            <p class="data-attuale">
+              {{ oraAttuale | date:'dd/MM/yyyy' }}
+            </p>
+
+            <p class="orologio">
+              {{ oraAttuale | date:'HH:mm:ss' }}
+            </p>
+
+          </div>
+
+          <!-- Colonna destra: ore lavorate -->
+          <div class="riepilogo-destra">
+
+            <div class="riepilogo-ore">
+              <span>Ore lavorate oggi</span>
+
+              @if(oreGiornaliere){
+                <strong>{{ oreGiornaliere.oreFormattate }}</strong>
+              } @else {
+                <strong>--:--</strong>
+              }
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Pulsante a tutta larghezza -->
+        @if(inServizio){
+          <button
+            class="btn-timbratura"
+            (click)="timbra()">
+            Timbra Uscita
+          </button>
+        } @else {
+          <button
+            class="btn-timbratura"
+            (click)="timbra()">
+            Timbra Entrata
+          </button>
+        }
+
+      </app-generic-card>
+
+      <!-- FILTRI TIMBRATURE -->
+      <div class="filtro-data">
+
+        <div class="seleziona-modalita">
+
+          <label>
+            Visualizza Timbrature per
+
+            <select
+              class="form-select"
+              [value]="tipoFiltro"
+              (change)="cambiaModalita($any($event.target).value)">
+
+              <option value="giorno">Giorno</option>
+              <option value="periodo">Periodo</option>
+
+            </select>
+          </label>
+
+        </div>
+
+        <!-- MODALITÀ GIORNO -->
+        @if(tipoFiltro === 'giorno'){
+
+          <div class="filtro-singolo">
+
+            <label>
+              Seleziona Giorno
+
+              <input
+                type="date"
+                class="form-control"
+                [value]="dataSelezionata"
+                (change)="dataSelezionata = $any($event.target).value; filtraTimbrature()">
+            </label>
+
+          </div>
+
+        } @else {
+
+          <!-- MODALITÀ PERIODO -->
+          <div class="filtro-periodo">
+
+            <label>
+              Dal
+
+              <input
+                type="date"
+                class="form-control"
+                [value]="dataInizio"
+                [max]="dataFine"
+                (change)="dataInizio = $any($event.target).value; filtraTimbrature()">
+            </label>
+
+            <label>
+              Al
+
+              <input
+                type="date"
+                class="form-control"
+                [value]="dataFine"
+                [min]="dataInizio"
+                (change)="dataFine = $any($event.target).value; filtraTimbrature()">
+            </label>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- TABELLA STORICO TIMBRATURE -->
+      <app-generic-table
+        [colonne]="colonne"
+        [elenco]="timbrature"
+        [messaggioVuoto]="'Nessuna Timbratura presente'">
+      </app-generic-table>
+
+    </section>
+
+  </main>
+
+</div>

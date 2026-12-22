@@ -1,0 +1,562 @@
+/* ==============================
+   PAGINA PROFILO
+============================== */
+
+:host {
+  display: block;
+
+  --marrone: #654936;
+  --marrone-scuro: #493426;
+  --beige: #f5eee5;
+  --beige-scuro: #e8d9c8;
+  --bianco: #ffffff;
+  --testo: #493d34;
+  --bordo: #e5d8ca;
+}
+
+.profilo-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px;
+  color: var(--testo);
+}
+
+/* ==============================
+   INTESTAZIONE
+============================== */
+
+.profilo-header {
+  margin-bottom: 30px;
+}
+
+.profilo-header h1 {
+  color: var(--marrone-scuro);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.profilo-header p {
+  color: #817366;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ==============================
+   CARD PROFILO
+============================== */
+
+.profilo-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  padding: 30px;
+  background-color: var(--bianco);
+
+  border: 1px solid var(--bordo);
+  border-radius: 16px;
+
+  box-shadow: 0 4px 14px rgba(73, 52, 38, 0.07);
+}
+
+/* ==============================
+   AVATAR CIRCOLARE
+============================== */
+
+.profilo-avatar {
+  width: 110px;
+  height: 110px;
+  min-width: 110px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  border-radius: 50%;
+
+  background-color: var(--beige-scuro);
+  border: 4px solid var(--beige);
+
+  color: var(--marrone);
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.profilo-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ==============================
+   INFORMAZIONI UTENTE
+============================== */
+
+.profilo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profilo-info h2 {
+  color: var(--marrone-scuro);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.profilo-info p {
+  color: #817366;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.profilo-info > span {
+  width: fit-content;
+  padding: 6px 12px;
+
+  background-color: var(--beige);
+  color: var(--marrone);
+
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 576px) {
+
+  .profilo-container {
+    padding: 20px 14px;
+  }
+
+  .profilo-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .profilo-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 18px;
+  }
+
+  .profilo-info {
+    align-items: center;
+  }
+
+  .profilo-avatar {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+  }
+}
+/* ==============================
+   MENU TAB PROFILO
+============================== */
+
+.profilo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 30px;
+  border-bottom: 2px solid #e5d8ca;
+}
+
+.profilo-tabs .nav-link {
+  padding: 12px 18px;
+
+  color: #817366;
+  background-color: transparent;
+
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+
+.profilo-tabs .nav-link:hover {
+  color: #654936;
+  background-color: #f5eee5;
+}
+
+/* Tab attiva */
+
+.profilo-tabs .nav-link.active {
+  color: #654936;
+  background-color: #f5eee5;
+
+  border: none;
+  border-bottom: 3px solid #654936;
+}
+
+/* Focus accessibile */
+
+.profilo-tabs .nav-link:focus-visible {
+  outline: 2px solid #c9a98c;
+  outline-offset: 3px;
+}
+
+
+/* ==============================
+   CONTENUTO TAB
+============================== */
+
+.profilo-contenuto {
+  margin-top: 0;
+  padding: 30px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #e5d8ca;
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+
+  box-shadow: 0 4px 14px rgba(73, 52, 38, 0.06);
+
+  min-height: 220px;
+}
+
+.profilo-contenuto h3 {
+  color: #493426;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.profilo-contenuto p {
+  color: #817366;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 576px) {
+
+  .profilo-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .profilo-tabs .nav-link {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .profilo-contenuto {
+    padding: 20px 15px;
+  }
+
+}
+
+/* ==============================
+   SEZIONE SICUREZZA
+============================== */
+
+.sicurezza-header {
+  margin-bottom: 30px;
+}
+
+.sicurezza-header h3 {
+  color: #493729;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.sicurezza-header p {
+  color: #897966;
+  font-size: 14px;
+}
+
+/* FORM CAMBIO PASSWORD */
+
+.form-cambio-password {
+  width: 100%;
+  max-width: 650px;
+  padding: 28px;
+  background: #fffdf8;
+  border: 1px solid #e8dccb;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(73, 55, 41, 0.06);
+}
+
+/* LABEL */
+
+.form-cambio-password .form-label {
+  display: block;
+  width: 100%;
+  color: #654b37;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* CONTENITORI INPUT */
+
+.form-cambio-password .input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.form-cambio-password .form-control {
+  min-height: 48px;
+  background-color: #faf6ef;
+  border: 1px solid #ddcdb8;
+  color: #493729;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.form-cambio-password .form-control:focus {
+  background-color: #fffdf9;
+  border-color: #a98d6d;
+  box-shadow: 0 0 0 3px rgba(169, 141, 109, 0.15);
+}
+
+/* PULSANTI MOSTRA/NASCONDI */
+
+.form-cambio-password .input-group .btn {
+  min-width: 90px;
+  background-color: #e9dfce;
+  border: 1px solid #ddcdb8;
+  color: #654b37;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.form-cambio-password .input-group .btn:hover {
+  background-color: #d9c8b1;
+  color: #493729;
+}
+
+/* ERRORI */
+
+.form-cambio-password .text-danger {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* PULSANTE AGGIORNA */
+
+.form-cambio-password > button[type="submit"] {
+  margin-top: 12px;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #76563f, #493729);
+  border: none;
+  border-radius: 10px;
+  color: #fffdf8;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.form-cambio-password > button[type="submit"]:hover:not(:disabled) {
+  background: #493729;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(73, 55, 41, 0.2);
+}
+
+.form-cambio-password > button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+  .form-cambio-password {
+    padding: 20px 15px;
+  }
+
+  .form-cambio-password > button[type="submit"] {
+    width: 100%;
+  }
+}
+.profilo-avatar-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.btn-foto-profilo {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: #79543d;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-foto-profilo:hover {
+  background-color: #5e402e;
+}
+/* HEADER ACCOUNT */
+.account-header {
+  margin-bottom: 25px;
+}
+
+.account-header h3 {
+  color: #684832;
+  font-weight: 700;
+}
+
+.account-header p {
+  color: #92745e;
+}
+
+/* SEZIONE ACCOUNT */
+.account-sezione {
+  background: #fff;
+  border: 1px solid #ead8c7;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 10px rgba(80, 50, 30, 0.05);
+}
+
+.account-sezione-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.account-sezione-header h4 {
+  color: #684832;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.account-sezione-header p {
+  color: #92745e;
+  margin: 0;
+}
+
+.account-sezione-header i {
+  font-size: 1.7rem;
+  color: #79543d;
+}
+
+/* DATI PERSONALI */
+.account-dati {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.dato-profilo label {
+  color: #92745e;
+  font-size: 0.9rem;
+  margin-bottom: 7px;
+}
+
+.dato-profilo p {
+  background: #faf6f0;
+  border: 1px solid #ead8c7;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #684832;
+  margin: 0;
+}
+
+@media (max-width: 576px) {
+  .account-dati {
+    grid-template-columns: 1fr;
+  }
+}
+.account-sezione summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.account-sezione summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-sezione summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #79543d;
+  border-bottom: 2px solid #79543d;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.account-sezione[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.input-password {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d6c6b8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.input-password input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 10px;
+}
+
+.input-password button {
+  border: none;
+  background: white;
+  padding: 10px 12px;
+  color: #79543d;
+  cursor: pointer;
+}
+
+.account-azioni {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.btn-salva {
+  background-color: #79543d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+
+.btn-salva:hover {
+  background-color: #5e402e;
+}
+.btn-foto-profilo span {
+  font-size: 17px;
+  line-height: 1;
+}

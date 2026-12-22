@@ -1,0 +1,14 @@
+<dialog #dialogHtml class="dialog" id="dialog" aria-labelledby="dialogLabel">
+  <div class="dialog-header">
+    <h1 class="dialog-title" id="dialogLabel">{{ titolo }}</h1>
+    <button type="button" class="btn-close" aria-label="Close" (click)="invioAnnulla()"></button>
+  </div>
+  <div class="dialog-body">
+    <p>{{ messaggio }}</p>
+  </div>
+  <div class="dialog-footer">
+    <button type="button" class="btn-solid theme-secondary" (click)="invioAnnulla()">{{ annulla }}</button>
+    @if(modo == 'modifica'){
+    <button type="button" class="btn-solid theme-primary" (click)="invioConferma()">{{ conferma }}</button>
+    }</div>
+</dialog>

@@ -1,0 +1,4 @@
+.sidebar-column {
+  background-color: #765442;
+  min-height: calc(100vh - 75px);
+}

@@ -1,0 +1,7 @@
+<div class="filtro-container">
+    <div class="ricerca-box">
+      <label for="ricerca">{{ dati.label }}</label>
+    <input id="ricerca" type="text" [placeholder]="dati.placeholder" [(ngModel)]="dati.ricerca" (ngModelChange)="risultato.emit($event)"/>
+    </div>
+    <div class="ruolo-box">
+  

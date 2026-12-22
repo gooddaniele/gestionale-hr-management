@@ -1,0 +1,244 @@
+/* ==============================
+   PAGINA PRESENZE
+============================== */
+
+:host {
+  display: block;
+
+  --colore-marrone: #654936;
+  --colore-marrone-scuro: #493426;
+  --colore-beige: #f5eee5;
+  --colore-beige-scuro: #e8d9c8;
+  --colore-bianco: #ffffff;
+  --colore-testo: #493d34;
+  --colore-bordo: #e5d8ca;
+}
+
+.presenze-container {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 30px;
+  color: var(--colore-testo);
+}
+
+/* ==============================
+   INTESTAZIONE
+============================== */
+
+.presenze-header {
+  margin-bottom: 30px;
+}
+
+.presenze-header h1 {
+  color: var(--colore-marrone-scuro);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.presenze-header p {
+  color: #817366;
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+/* ==============================
+   RIEPILOGO E CARD
+============================== */
+
+.riepilogo-presenze {
+  width: 100%;
+}
+
+.riepilogo-presenze .row {
+  align-items: stretch;
+}
+
+.riepilogo-presenze .row > div {
+  display: flex;
+}
+
+.riepilogo-presenze app-generic-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Personalizzazione delle card interne */
+
+:host ::ng-deep .riepilogo-presenze app-generic-card .card {
+  width: 100%;
+  height: 100%;
+  background-color: var(--colore-bianco);
+  border: 1px solid var(--colore-bordo);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(73, 52, 38, 0.07);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+:host ::ng-deep .riepilogo-presenze app-generic-card .card:hover {
+  box-shadow: 0 5px 16px rgba(73, 52, 38, 0.12);
+  transform: translateY(-2px);
+}
+
+:host ::ng-deep .riepilogo-presenze app-generic-card .card-body {
+  padding: 24px;
+}
+
+:host ::ng-deep .riepilogo-presenze app-generic-card .card-title {
+  color: var(--colore-marrone-scuro);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+:host ::ng-deep .riepilogo-presenze app-generic-card .card-subtitle {
+  color: #897968;
+  font-size: 0.9rem;
+}
+
+:host ::ng-deep .riepilogo-presenze app-generic-card h3 {
+  color: var(--colore-marrone);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+:host ::ng-deep .riepilogo-presenze app-generic-card p,
+:host ::ng-deep .riepilogo-presenze app-generic-card span {
+  color: var(--colore-testo);
+}
+
+/* ==============================
+   FILTRO DATA
+============================== */
+
+.lista-presenze {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 25px 0 20px;
+}
+
+.lista-presenze label {
+  color: var(--colore-marrone-scuro);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.lista-presenze input {
+  width: 260px;
+  max-width: 100%;
+  padding: 10px 12px;
+  color: var(--colore-testo);
+  background-color: var(--colore-bianco);
+  border: 1px solid var(--colore-bordo);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lista-presenze input:focus {
+  border-color: var(--colore-marrone);
+  box-shadow: 0 0 0 3px rgba(101, 73, 54, 0.12);
+  outline: none;
+}
+
+/* ==============================
+   TABELLA PRESENZE
+============================== */
+
+.tabella-presenze {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  overflow: hidden;
+  background-color: var(--colore-bianco);
+  border: 1px solid var(--colore-bordo);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(73, 52, 38, 0.06);
+}
+
+:host ::ng-deep .tabella-presenze .table-responsive {
+  border-radius: 12px;
+}
+
+:host ::ng-deep .tabella-presenze table {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+/* Intestazione */
+
+:host ::ng-deep .tabella-presenze thead th {
+  padding: 16px;
+  color: var(--colore-bianco);
+  background-color: var(--colore-marrone);
+  border-bottom: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Celle */
+
+:host ::ng-deep .tabella-presenze tbody td {
+  padding: 15px 16px;
+  color: var(--colore-testo);
+  background-color: var(--colore-bianco);
+  border-color: #eee6de;
+  vertical-align: middle;
+}
+
+/* Passaggio del mouse */
+
+:host ::ng-deep .tabella-presenze tbody tr:hover > td {
+  background-color: var(--colore-beige);
+}
+
+/* Riga selezionata */
+
+:host ::ng-deep .tabella-presenze tbody tr.table-active > td {
+  background-color: var(--colore-beige-scuro) !important;
+  color: var(--colore-marrone-scuro);
+  font-weight: 600;
+}
+
+/* ==============================
+   MESSAGGI E CARICAMENTO
+============================== */
+
+:host ::ng-deep .tabella-presenze .alert-danger {
+  border-radius: 8px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+  .presenze-container {
+    padding: 20px 14px;
+  }
+
+  .presenze-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .lista-presenze input {
+    width: 100%;
+  }
+
+  :host ::ng-deep .tabella-presenze thead th,
+  :host ::ng-deep .tabella-presenze tbody td {
+    padding: 12px;
+    font-size: 0.85rem;
+  }
+}
+:host ::ng-deep .tabella-presenze .table > thead > tr > th {
+  --bs-table-bg: var(--colore-marrone);
+  --bs-table-color: #ffffff;
+
+  background-color: var(--colore-marrone) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 9999px var(--colore-marrone) !important;
+}

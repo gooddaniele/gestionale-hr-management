@@ -1,0 +1,51 @@
+
+/* CARD PRINCIPALE */
+
+.card {
+  background-color: #FBF9F5;
+  border: 1px solid #E8DED0;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px rgba(73, 55, 41, 0.07);
+  transition: box-shadow 0.25s ease;
+}
+
+/* Effetto hover delicato */
+.card:hover {
+  box-shadow: 0 8px 24px rgba(73, 55, 41, 0.11);
+}
+
+/* Corpo card */
+.card-body {
+  padding: 26px;
+  position: relative;
+}
+
+/* Titolo */
+.card h2 {
+  color: #493729;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin-bottom: 8px;
+}
+
+/* Sottotitolo */
+.card-body > p {
+  color: #9A8878;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 22px;
+}
+
+/* Intestazione */
+.card-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.card-header-custom [card-stato] {
+  flex-shrink: 0;
+  margin-top: 5px;
+}

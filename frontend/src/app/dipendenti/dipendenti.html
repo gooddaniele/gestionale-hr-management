@@ -1,0 +1,464 @@
+
+<div class="dipendenti-page container-fluid p-4">
+
+  <!-- TITOLO PAGINA -->
+  <div class="page-header mb-4">
+    <h1>Gestione dipendenti</h1>
+    <p>Visualizza e gestisci le informazioni dei dipendenti.</p>
+  </div>
+
+  <!-- RIEPILOGO DIPENDENTI -->
+  <div class="riepilogo-dipendenti">
+
+    <div class="stat-card">
+      <div>
+        <span>Dipendenti</span>
+        <strong>{{ dipendenti.length }}</strong>
+      </div>
+      <span class="stat-icon">👥</span>
+    </div>
+
+    <div class="stat-card">
+      <div>
+        <span>Presenti</span>
+        <strong>{{ presenti.length }}</strong>
+      </div>
+      <span class="stat-icon">🙋</span>
+    </div>
+
+    <div class="stat-card">
+      <div>
+        <span>In ferie</span>
+        <strong>—</strong>
+      </div>
+      <span class="stat-icon">🏝️</span>
+    </div>
+
+    <div class="stat-card">
+      <div>
+        <span>In malattia</span>
+        <strong>—</strong>
+      </div>
+      <span class="stat-icon">🤒</span>
+    </div>
+
+  </div>
+
+  <!-- TABS BOOTSTRAP -->
+  <ul class="nav nav-tabs mb-4">
+
+    <li class="nav-item">
+      <button
+        type="button"
+        class="nav-link"
+        [class.active]="tabAttiva === 'dipendenti'"
+        (click)="selezionaTab('dipendenti')">
+
+        Dipendenti
+        <span class="badge rounded-pill text-bg-secondary ms-1">
+          {{ dipendenti.length }}
+        </span>
+
+      </button>
+    </li>
+
+    <li class="nav-item">
+      <button
+        type="button"
+        class="nav-link"
+        [class.active]="tabAttiva === 'presenti'"
+        (click)="selezionaTab('presenti')">
+        Presenti
+      </button>
+    </li>
+
+    <li class="nav-item">
+      <button
+        type="button"
+        class="nav-link"
+        [class.active]="tabAttiva === 'ferie'"
+        (click)="selezionaTab('ferie')">
+        In ferie
+      </button>
+    </li>
+
+    <li class="nav-item">
+      <button
+        type="button"
+        class="nav-link"
+        [class.active]="tabAttiva === 'malattia'"
+        (click)="selezionaTab('malattia')">
+        In malattia
+      </button>
+    </li>
+
+  </ul>
+
+  <!-- TAB DIPENDENTI -->
+  @if (tabAttiva === 'dipendenti') {
+
+    <div class="dipendenti-table-wrapper">
+
+      <div class="table-header">
+        <div>
+          <h2>Elenco dipendenti</h2>
+          <p>Tutti i dipendenti registrati nel sistema</p>
+        </div>
+
+        <span class="total-dipendenti">
+          {{ dipendentiFiltrati.length }} dipendenti
+        </span>
+      </div>
+
+      <!-- RICERCA E FILTRO RUOLO -->
+      <div class="dipendenti-filtri">
+
+        <div class="dipendenti-ricerca">
+          <app-generic-ricerca
+            [dati]="ricercaDipendenti"
+            (risultato)="cercaDipendenti($event)">
+          </app-generic-ricerca>
+        </div>
+
+        <div class="dipendenti-ruolo">
+
+          <label for="ruolo">Filtra per ruolo</label>
+
+          <select
+            id="ruolo"
+            class="role-select"
+            [(ngModel)]="ruoloSelezionato"
+            (ngModelChange)="cercaByRuolo()">
+
+            <option value="tutti">Tutti i ruoli</option>
+
+            @for (ruolo of ruoli; track ruolo.id) {
+              <option [value]="ruolo.id">
+                {{ ruolo.nome }}
+              </option>
+            }
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- TABELLA DIPENDENTI -->
+      <app-generic-table
+        [colonne]="colonne"
+        [elenco]="dipendentiFiltrati"
+        [caricamento]="caricamento"
+        [messaggioErrore]="messaggioErrore"
+        [messaggioVuoto]="'Nessun dipendente presente'"
+        [modelli]="{ ruoloId: ruoloTemplate, attivo: statoTemplate }"
+        (rigaSelezionata)="apriDettaglio($event.id)">
+      </app-generic-table>
+
+      <!-- TEMPLATE RUOLO -->
+      <ng-template #ruoloTemplate let-dipendente>
+
+        <select
+          class="role-select"
+          [(ngModel)]="dipendente.ruoloId"
+          (ngModelChange)="modificaRuolo(dipendente, $event)"
+          (click)="$event.stopPropagation()">
+
+          @for (ruolo of ruoli; track ruolo.id) {
+            <option [ngValue]="ruolo.id">
+              {{ ruolo.nome }}
+            </option>
+          }
+
+        </select>
+
+      </ng-template>
+
+      <!-- TEMPLATE STATO -->
+      <ng-template #statoTemplate let-dipendente>
+
+        <button
+          type="button"
+          [class.status-active]="dipendente.attivo"
+          [class.status-inactive]="!dipendente.attivo"
+          (click)="$event.stopPropagation(); modificaStato(dipendente)">
+
+          <span class="status-dot"></span>
+          {{ dipendente.attivo ? 'Attivo' : 'Non attivo' }}
+
+        </button>
+
+      </ng-template>
+
+    </div>
+
+  }
+
+  <!-- TAB PRESENTI -->
+  @else if (tabAttiva === 'presenti') {
+
+    <div class="dipendenti-table-wrapper">
+
+      <div class="table-header">
+
+        <div>
+          <h2>Dipendenti presenti</h2>
+          <p>Dipendenti attualmente presenti in azienda</p>
+        </div>
+        <app-generic-ricerca
+        [dati]="ricercaPresenti"
+        (risultato)="cercaPresenti($event)">
+        </app-generic-ricerca>
+
+        <!-- PULSANTE INVIO NOTIFICA -->
+        <button
+          type="button"
+          class="btn btn-notifica"
+          [disabled]="!dipendenteNotificaSelezionato"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#notificaOffcanvas"
+          aria-controls="notificaOffcanvas">
+
+          <i class="bi bi-send"></i>
+          Invia notifica
+
+        </button>
+
+      </div>
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+          <thead>
+            <tr>
+              <th>Seleziona</th>
+              <th>Nome</th>
+              <th>Cognome</th>
+              <th>Ruolo</th>
+              <th>Entrata</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @if (presentiFiltrati.length > 0) {
+
+              @for (dipendente of presentiFiltrati; track dipendente.idUtente) {
+
+                <tr>
+
+                  <td>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input checkbox-organizer"
+                        type="checkbox"
+                        [checked]="dipendenteNotificaSelezionato?.idUtente === dipendente.idUtente"
+                        (change)="selezionaDipendenteNotifica(dipendente)"
+                      />
+                    </div>
+                  </td>
+
+                  <td>{{ dipendente.nome }}</td>
+                  <td>{{ dipendente.cognome }}</td>
+                  <td>{{ nomeRuolo(dipendente.idUtente) }}</td>
+                  <td>{{ dipendente.primaEntrata }}</td>
+
+                </tr>
+
+              }
+
+            } @else {
+
+              <tr>
+              <td colspan="5" class="text-center py-4">
+               {{ presenti.length > 0
+               ? 'Nessun dipendente corrisponde alla ricerca.'
+               : 'Nessun dipendente presente.' }}
+              </td>
+              </tr>
+           }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  }
+
+  <!-- TAB FERIE -->
+  @else if (tabAttiva === 'ferie') {
+
+    <div class="dipendenti-table-wrapper">
+
+      <div class="table-header">
+        <div>
+          <h2>Dipendenti in ferie</h2>
+          <p>Elenco dei dipendenti attualmente in ferie</p>
+        </div>
+      </div>
+
+      <!-- TABELLA -->
+      <app-generic-table
+       [colonne]="colonneFerie"
+       [elenco]="dipendentiFerie"
+       [caricamento]="caricamento"
+       [messaggioErrore]="messaggioErrore"
+       [messaggioVuoto]="'nessun dipendente attualmente in ferie'"
+       (rigaSelezionata)="apriDettaglioFerie($event.id)"
+      ></app-generic-table>
+    </div>
+    }
+
+  <!-- TAB MALATTIA -->
+  @else if (tabAttiva === 'malattia') {
+
+    <div class="dipendenti-table-wrapper">
+
+      <div class="table-header">
+        <div>
+          <h2>Dipendenti in malattia</h2>
+          <p>Elenco dei dipendenti attualmente in malattia</p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Cognome</th>
+              <th>Ruolo</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td colspan="3" class="text-center py-4">
+                Nessun dipendente in malattia.
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  }
+
+  <!-- OFFCANVAS INVIO NOTIFICA -->
+  <div
+    class="offcanvas offcanvas-start"
+    tabindex="-1"
+    id="notificaOffcanvas"
+    aria-labelledby="notificaOffcanvasLabel">
+
+    <!-- INTESTAZIONE -->
+    <div class="offcanvas-header">
+
+      <div>
+        <h5 class="offcanvas-title" id="notificaOffcanvasLabel">
+          Nuova notifica
+        </h5>
+
+        <p class="mb-0">
+          Invia una comunicazione al dipendente
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="offcanvas"
+        aria-label="Chiudi">
+      </button>
+
+    </div>
+
+    <!-- CORPO -->
+    <div class="offcanvas-body">
+
+      <div class="destinatario-notifica">
+
+        <small>Destinatario</small>
+
+        @if (dipendenteNotificaSelezionato) {
+          <h6>
+            {{ dipendenteNotificaSelezionato.nome }}
+            {{ dipendenteNotificaSelezionato.cognome }}
+          </h6>
+        }
+
+      </div>
+
+      <!-- FORM NOTIFICA -->
+<form [formGroup]="formNotifica" (ngSubmit)="inviaNotifica()">
+
+  <!-- TITOLO -->
+  <div class="mb-3">
+    <label class="form-label">Titolo</label>
+
+    <input
+      type="text"
+      class="form-control input-organizer"
+      formControlName="titolo"
+      placeholder="Inserisci il titolo della notifica">
+
+    @if (formNotifica.controls.titolo.touched &&
+         formNotifica.controls.titolo.invalid) {
+      <small class="text-danger">
+        Inserisci un titolo (massimo 80 caratteri).
+      </small>
+    }
+  </div>
+
+  <!-- MESSAGGIO -->
+  <div class="mb-3">
+    <label class="form-label">Messaggio</label>
+
+    <textarea
+      class="form-control input-organizer"
+      formControlName="messaggio"
+      rows="5"
+      placeholder="Scrivi il tuo messaggio...">
+    </textarea>
+
+    <div class="text-end">
+      <small class="text-muted">
+        {{ formNotifica.controls.messaggio.value.length }}/500
+      </small>
+    </div>
+
+    @if (formNotifica.controls.messaggio.touched &&
+         formNotifica.controls.messaggio.invalid) {
+      <small class="text-danger">
+        Inserisci un messaggio (massimo 500 caratteri).
+      </small>
+    }
+  </div>
+
+  <!-- PULSANTE -->
+  <button
+    type="submit"
+    class="btn btn-notifica w-100"
+    [disabled]="formNotifica.invalid">
+
+    <i class="bi bi-send"></i>
+    Invia notifica
+
+  </button>
+
+</form>
+
+    </div>
+
+  </div>
+
+</div>

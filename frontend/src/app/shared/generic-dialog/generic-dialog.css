@@ -1,0 +1,193 @@
+
+/* Sfondo oscurato dietro la dialog */
+.dialog {
+  width: min(90%, 440px);
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  background: #faf7f1;
+  color: #51483e;
+  box-shadow: 0 15px 50px rgba(75, 60, 42, 0.20);
+  overflow: hidden;
+
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Animazione e posizione */
+.dialog[open] {
+  animation: dialogAppear 0.25s ease-out;
+}
+
+.dialog::backdrop {
+  background: rgba(50, 43, 35, 0.40);
+  backdrop-filter: blur(3px);
+}
+
+/* Header */
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px 16px;
+  background: linear-gradient(
+    135deg,
+    #eee5d8,
+    #f5efe6
+  );
+  border-bottom: 1px solid #e5dacc;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #625344;
+  letter-spacing: 0.3px;
+}
+
+/* Pulsante chiusura */
+.btn-close {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #e6dacb;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s ease;
+}
+
+.btn-close::before,
+.btn-close::after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 1.5px;
+  background: #716253;
+  border-radius: 2px;
+}
+
+.btn-close::before {
+  transform: rotate(45deg);
+}
+
+.btn-close::after {
+  transform: rotate(-45deg);
+}
+
+.btn-close:hover {
+  background: #d9c8b4;
+}
+/* Corpo della dialog */
+.dialog-body {
+  padding: 25px 28px;
+  background: #faf7f1;
+}
+
+.dialog-body p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 400;
+  color: #75695c;
+}
+
+/* Footer */
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 28px 24px;
+  background: #faf7f1;
+}
+
+/* Pulsanti */
+.btn-solid {
+  border: none;
+  border-radius: 30px;
+  padding: 11px 23px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Annulla */
+.theme-secondary {
+  background: #e9dfd2;
+  color: #695b4c;
+}
+
+.theme-secondary:hover {
+  background: #ddd0bf;
+  transform: translateY(-2px);
+}
+
+/* Conferma */
+.theme-primary {
+  background: linear-gradient(
+    135deg,
+    #a58c70,
+    #89735c
+  );
+  color: #fffaf3;
+  box-shadow: 0 4px 10px rgba(137, 115, 92, 0.20);
+}
+
+.theme-primary:hover {
+  background: linear-gradient(
+    135deg,
+    #92785d,
+    #79634d
+  );
+  transform: translateY(-2px);
+}
+
+/* Focus accessibile */
+.btn-solid:focus-visible,
+.btn-close:focus-visible {
+  outline: 2px solid #a58c70;
+  outline-offset: 3px;
+}
+
+/* Animazione */
+@keyframes dialogAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .dialog {
+    width: calc(100% - 32px);
+  }
+
+  .dialog-header {
+    padding: 20px 22px 14px;
+  }
+
+  .dialog-body {
+    padding: 22px;
+  }
+
+  .dialog-footer {
+    padding: 16px 22px 22px;
+    gap: 8px;
+  }
+
+  .btn-solid {
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+}

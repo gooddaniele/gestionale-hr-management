@@ -1,0 +1,19 @@
+<div
+  [class.modal-overlay]="modalita === 'modale'"
+  [class.form-inline-container]="modalita === 'inline'">
+  
+<form (ngSubmit)="invioModifica()">
+  <div class="mb-3">
+    <label for="InputNome" class="form-label">nome</label>
+    <input type="text" class="form-control" id="InputNome" name="nome" [(ngModel)]="nome">
+    
+    <label for="InputCognome" class="form-label">cognome</label>
+    <input type="text" class="form-control" id="InputCognome" name="cognome" [(ngModel)]="cognome">
+    
+    <label for="InputEmail" class="form-label">email</label>
+    <input type="email" class="form-control" id="InputEmail" name="email" [(ngModel)]="email">    
+  </div>
+  <button type="submit" class="btn-solid theme-primary">modifica</button>
+  <button type="button" class="btn-solid theme-primary" (click)="invioAnnulla()">annulla</button>
+</form>
+</div>

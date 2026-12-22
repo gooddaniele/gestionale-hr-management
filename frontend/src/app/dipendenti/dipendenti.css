@@ -1,0 +1,603 @@
+
+/* =====================================
+   PAGINA PRINCIPALE
+===================================== */
+
+.dipendenti-page {
+  min-height: calc(100vh - 75px);
+  background-color: #F7F2ED;
+  color: #493329;
+}
+
+
+/* =====================================
+   TITOLO PAGINA
+===================================== */
+
+.page-header h1 {
+  color: #493329;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #765442;
+  margin-bottom: 0;
+}
+
+
+/* =====================================
+   RIEPILOGO DIPENDENTI
+===================================== */
+
+.riepilogo-dipendenti {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px;
+  background: #FFFCF8;
+  border: 1px solid #E8DED0;
+  border-radius: 15px;
+  box-shadow: 0 4px 14px rgba(73, 55, 41, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(73, 55, 41, 0.09);
+}
+
+.stat-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.stat-card > div span {
+  color: #8B7866;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-card strong {
+  color: #493729;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: #F0E7DC;
+  color: #805F46;
+  font-size: 23px;
+}
+
+
+/* =====================================
+   BOOTSTRAP TABS
+===================================== */
+
+.nav-tabs {
+  border-bottom: 2px solid #DCC8B8;
+}
+
+.nav-tabs .nav-link {
+  color: #765442;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 12px 18px;
+  font-weight: 500;
+  background-color: transparent;
+  transition: 0.2s;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #493329;
+  background-color: #DCC8B8;
+}
+
+.nav-tabs .nav-link.active {
+  color: #493329;
+  background-color: transparent;
+  border-bottom: 3px solid #493329;
+  font-weight: 700;
+}
+
+
+/* =====================================
+   CONTENITORE TABELLA
+===================================== */
+
+.dipendenti-table-wrapper {
+  background-color: #FFFFFF;
+  border: 1px solid #DCC8B8;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(73, 51, 41, 0.06);
+}
+
+
+/* =====================================
+   INTESTAZIONE TABELLA
+===================================== */
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #DCC8B8;
+}
+
+.table-header h2 {
+  color: #493329;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.table-header p {
+  color: #765442;
+  font-size: 13px;
+  margin: 0;
+}
+
+.total-dipendenti {
+  background-color: #F7F2ED;
+  color: #765442;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* =====================================
+   RICERCA E FILTRO RUOLO
+===================================== */
+
+.dipendenti-filtri {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: end;
+  gap: 20px;
+  padding: 20px;
+  background-color: #F7F2ED;
+  border-bottom: 1px solid #DCC8B8;
+}
+
+.dipendenti-ricerca {
+  min-width: 0;
+}
+
+/* Rimuoviamo gli spazi esterni del componente
+   GenericRicerca */
+
+.dipendenti-ricerca app-generic-ricerca .filtro-container {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+.dipendenti-ruolo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dipendenti-ruolo label {
+  color: #765442;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dipendenti-ruolo select {
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+}
+
+
+/* =====================================
+   TABELLA DIPENDENTI
+===================================== */
+
+.dipendenti-table-wrapper .table {
+  color: #493329;
+  margin-bottom: 0;
+}
+
+.dipendenti-table-wrapper thead th {
+  background-color: #DCC8B8;
+  color: #493329;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 16px;
+  white-space: nowrap;
+}
+
+.dipendenti-table-wrapper tbody td {
+  color: #493329;
+  font-size: 13px;
+  padding: 16px;
+  border-bottom: 1px solid #F0E7E0;
+}
+
+.dipendenti-table-wrapper tbody tr:hover td {
+  background-color: #F7F2ED;
+}
+
+
+/* =====================================
+   TENDINA RUOLO NELLA TABELLA
+===================================== */
+
+.role-select {
+  display: inline-block;
+  padding: 8px 32px 8px 14px;
+  border: 1px solid #D8C9B5;
+  border-radius: 12px;
+  background-color: #F5EFE6;
+  color: #6F5B45;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.role-select:hover {
+  background-color: #EEE3D5;
+  border-color: #C5AE91;
+}
+
+.role-select:focus {
+  background-color: #F1E7DA;
+  border-color: #B99D7B;
+  box-shadow: 0 0 0 3px rgba(185, 157, 123, 0.15);
+}
+
+.role-select option {
+  background-color: #FAF7F2;
+  color: #6F5B45;
+  font-size: 13px;
+}
+
+.role-select:active {
+  background-color: #E9DCCB;
+}
+
+
+/* =====================================
+   STATO ACCOUNT
+===================================== */
+
+.status-active,
+.status-inactive {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-active {
+  background-color: #E5EFE7;
+  color: #326342;
+}
+
+.status-inactive {
+  background-color: #F5E6E3;
+  color: #984B40;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+
+/* =====================================
+   CARICAMENTO E STATI VUOTI
+===================================== */
+
+.loading-state,
+.empty-state {
+  background-color: #FFFFFF;
+  border: 1px solid #DCC8B8;
+  border-radius: 12px;
+  padding: 30px;
+  color: #765442;
+  text-align: center;
+}
+
+
+/* =====================================
+   SCHEDE NON ANCORA COLLEGATE
+===================================== */
+
+.tab-placeholder {
+  background-color: #FFFFFF;
+  border: 1px solid #DCC8B8;
+  border-radius: 12px;
+  padding: 30px;
+  color: #765442;
+}
+
+.tab-placeholder h2 {
+  color: #493329;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tab-placeholder p {
+  margin-bottom: 10px;
+}
+
+.tab-placeholder span {
+  color: #A98268;
+  font-size: 13px;
+}
+
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+  .riepilogo-dipendenti {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =====================================
+   RESPONSIVE - SMARTPHONE
+===================================== */
+
+@media (max-width: 650px) {
+
+  .dipendenti-page {
+    padding: 16px !important;
+  }
+
+  .page-header h1 {
+    font-size: 23px;
+  }
+
+  /* Tab scorribili */
+
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .nav-tabs .nav-link {
+    padding: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* Card riepilogative */
+
+  .riepilogo-dipendenti {
+    grid-template-columns: 1fr;
+  }
+
+  /* Filtri in verticale */
+
+  .dipendenti-filtri {
+    grid-template-columns: 1fr;
+  }
+
+  /* Intestazione tabella */
+
+  .table-header {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .table-header h2 {
+    font-size: 16px;
+  }
+
+  /* Celle tabella */
+
+  .dipendenti-table-wrapper thead th,
+  .dipendenti-table-wrapper tbody td {
+    padding: 12px;
+    font-size: 12px;
+  }
+}
+
+/* =====================================
+   RIFINITURA TABELLA DIPENDENTI
+===================================== */
+
+/* Intestazione */
+.dipendenti-table-wrapper thead th {
+  background-color: #F0E7DC;
+  color: #654936;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #E5D8C9;
+}
+
+/* Righe */
+.dipendenti-table-wrapper tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.dipendenti-table-wrapper tbody td {
+  vertical-align: middle;
+  height: 68px;
+}
+
+/* Pulsanti stato */
+.status-active,
+.status-inactive {
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.status-active {
+  border-color: #C6D9CA;
+}
+
+.status-inactive {
+  border-color: #E5C8C3;
+}
+
+.status-active:hover {
+  background-color: #D8E9DC;
+}
+
+.status-inactive:hover {
+  background-color: #F0DCD8;
+}
+
+.status-active:focus-visible,
+.status-inactive:focus-visible {
+  outline: 2px solid #98734F;
+  outline-offset: 2px;
+}
+
+/* Tendine ruolo */
+.dipendenti-table-wrapper .role-select {
+  min-width: 125px;
+  min-height: 38px;
+}
+
+.stat-icon {
+  font-size: 25px;
+  font-family: "Segoe UI Emoji", sans-serif;
+  line-height: 1;
+  background-color: #F0E7DC;
+  border-radius: 13px;
+}
+/* Checkbox personalizzata Organizer */
+.checkbox-organizer {
+  border-color: #DCC8B8;
+  cursor: pointer;
+}
+
+.checkbox-organizer:checked {
+  background-color: #765442;
+  border-color: #765442;
+}
+
+.checkbox-organizer:focus {
+  border-color: #765442;
+  box-shadow: 0 0 0 0.2rem rgba(118, 84, 66, 0.2);
+}
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-notifica {
+  background-color: #765442;
+  color: #FFFCF8;
+  border: 1px solid #765442;
+  border-radius: 8px;
+  padding: 9px 16px;
+}
+
+.btn-notifica:hover:not(:disabled) {
+  background-color: #493329;
+  color: #FFFCF8;
+}
+
+.btn-notifica:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Offcanvas Organizer */
+#notificaOffcanvas {
+  background-color: #FFFCF8;
+  color: #493329;
+  width: 420px;
+  max-width: 90%;
+}
+
+#notificaOffcanvas .offcanvas-header {
+  background-color: #F7F2ED;
+  border-bottom: 1px solid #DCC8B8;
+  padding: 24px;
+}
+
+#notificaOffcanvas .offcanvas-title {
+  color: #493329;
+  font-weight: 600;
+}
+
+#notificaOffcanvas .offcanvas-header p {
+  color: #765442;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.destinatario-notifica {
+  background-color: #F7F2ED;
+  border: 1px solid #DCC8B8;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.destinatario-notifica small {
+  color: #765442;
+}
+
+.destinatario-notifica h6 {
+  margin: 6px 0 0;
+  color: #493329;
+  font-weight: 600;
+}
+/* Campi del modulo notifiche */
+.input-organizer {
+  background-color: #FFFCF8;
+  border: 1px solid #DCC8B8;
+  border-radius: 8px;
+  color: #493329;
+}
+
+.input-organizer:focus {
+  border-color: #765442;
+  box-shadow: 0 0 0 0.2rem rgba(118, 84, 66, 0.15);
+}
+
+.input-organizer::placeholder {
+  color: #B5A397;
+}
+
+#notificaOffcanvas .form-label {
+  color: #493329;
+  font-weight: 500;
+}

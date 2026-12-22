@@ -1,0 +1,32 @@
+
+<div class="ferie-page container-fluid p-4">
+
+  <!-- TITOLO PAGINA -->
+  <div class="page-header mb-4">
+    <h1>Gestione ferie</h1>
+    <p>Visualizza e gestisci le richieste di ferie del tuo team.</p>
+  </div>
+
+
+<app-generic-table
+[colonne]="colonne"
+[elenco]="ferieFiltrate"
+[modelli]="{ stato: statoTemplate }"
+[caricamento]="caricamento"
+[messaggioErrore]="messaggioErrore"
+[messaggioVuoto]="'nessuna richiesta di ferie presente'"
+(rigaSelezionata)="apriDettagliFerieUtente($event.utenteId)"
+></app-generic-table>
+<ng-template #statoTemplate let-ferie>
+
+    <select class="ferie-select"
+    [id]="'stato-' + ferie.id"
+    [name]="'stato-' + ferie.id"
+    [(ngModel)]="ferie.stato"
+    (ngModelChange)="modificaStatoFerie({ id: ferie.id, stato: $event })"
+    (click)="$event.stopPropagation()">{{ ferie.stato }}
+        <option value="APPROVATA">APPROVATA</option> 
+        <option value="RIFIUTATA">RIFIUTATA</option>
+    </select>
+</ng-template>
+</div>

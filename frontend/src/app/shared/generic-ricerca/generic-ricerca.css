@@ -1,0 +1,73 @@
+/* =====================================
+   RICERCA GENERICA
+===================================== */
+
+.filtro-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  border: none;
+}
+
+.ricerca-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 2;
+}
+
+.ricerca-box label {
+  color: #765442;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.ricerca-box input {
+  width: 100%;
+  height: 46px;
+  padding: 0 15px;
+  border: 1px solid #DCC8B8;
+  border-radius: 11px;
+  background-color: #FFFDFA;
+  color: #493329;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.ricerca-box input::placeholder {
+  color: #B2A594;
+  font-size: 13px;
+}
+
+.ricerca-box input:hover {
+  border-color: #B99D7B;
+}
+
+.ricerca-box input:focus {
+  border-color: #AA9275;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(170, 146, 117, 0.15);
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .filtro-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    padding: 16px;
+  }
+
+  .ricerca-box {
+    width: 100%;
+    flex: none;
+  }
+}

@@ -1,0 +1,307 @@
+
+<main class="profilo-container">
+
+  <!-- INTESTAZIONE -->
+  <header class="profilo-header">
+    <h1>Il mio profilo</h1>
+    <p>Gestisci le tue informazioni personali e il tuo account.</p>
+  </header>
+
+  @if (utente) {
+
+    <!-- INFORMAZIONI UTENTE -->
+    <section class="profilo-card">
+
+      <div class="profilo-avatar-container">
+       <input
+        type="file"
+        accept="image/*"
+        #selettoreFoto
+        (change)="selezionaFoto($event)"
+        hidden>
+        <div class="profilo-avatar">
+          @if (fotoProfilo) {
+            <img [src]="fotoProfilo" [alt]="'Foto di ' + utente.nome">
+          } @else {
+            <span>
+              {{ utente.nome.charAt(0) }}{{ utente.cognome.charAt(0) }}
+            </span>
+          }
+        </div>
+
+      <button
+  type="button"
+  class="btn-foto-profilo"
+  title="Cambia foto profilo"
+  (click)="selettoreFoto.click()">
+  <span aria-hidden="true">📷</span>
+</button>
+
+      </div>
+
+      <div class="profilo-info">
+        <h2>{{ utente.nome }} {{ utente.cognome }}</h2>
+        <p>{{ utente.email }}</p>
+
+        @switch (utente.ruoloId) {
+          @case (1) { <span>Amministratore</span> }
+          @case (2) { <span>Manager</span> }
+          @case (3) { <span>Dipendente</span> }
+          @default { <span>Ruolo non riconosciuto</span> }
+        }
+      </div>
+
+    </section>
+
+    <!-- MENU ACCOUNT -->
+    <ul class="nav nav-tabs profilo-tabs">
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link active">
+          Account
+        </button>
+      </li>
+    </ul>
+
+    <!-- CONTENUTO ACCOUNT -->
+    <section class="profilo-contenuto">
+
+     
+<div class="account-header">
+  <h3>Il mio account</h3>
+  <p>Gestisci e consulta le informazioni del tuo account aziendale.</p>
+</div>
+
+
+<!-- DATI PERSONALI -->
+<details class="account-sezione">
+
+  <summary class="account-sezione-header">
+    <div>
+      <h4>Dati personali</h4>
+      <p>Le tue informazioni personali.</p>
+    </div>
+    <i class="bi bi-person-circle"></i>
+  </summary>
+
+  <div class="account-dati">
+
+    <div class="dato-profilo">
+      <label>Nome</label>
+      <p>{{ utente.nome }}</p>
+    </div>
+
+    <div class="dato-profilo">
+      <label>Cognome</label>
+      <p>{{ utente.cognome }}</p>
+    </div>
+
+    <div class="dato-profilo">
+      <label>Indirizzo email</label>
+      <p>{{ utente.email }}</p>
+    </div>
+
+  </div>
+
+</details>
+
+
+
+<!-- INFORMAZIONI LAVORATIVE -->
+<details class="account-sezione">
+
+  <summary class="account-sezione-header">
+    <div>
+      <h4>Informazioni lavorative</h4>
+      <p>Consulta i tuoi dati contrattuali e lavorativi.</p>
+    </div>
+    <i class="bi bi-briefcase"></i>
+  </summary>
+
+  @if (dettaglioUtente) {
+
+    <div class="account-dati">
+
+      <div class="dato-profilo">
+        <label>Ruolo aziendale</label>
+        <p>{{ dettaglioUtente.ruoloAziendale }}</p>
+      </div>
+
+      <div class="dato-profilo">
+        <label>Data di assunzione</label>
+        <p>{{ dettaglioUtente.dataAssunzione }}</p>
+      </div>
+
+      <div class="dato-profilo">
+        <label>Cessazione del rapporto</label>
+        <p>
+          {{ dettaglioUtente.cessazioneRapporto || 'Non prevista' }}
+        </p>
+      </div>
+
+    </div>
+
+  } @else {
+    <p>Informazioni lavorative non disponibili.</p>
+  }
+
+</details>
+
+<!-- FERIE E PERMESSI -->
+<details class="account-sezione">
+
+  <summary class="account-sezione-header">
+    <div>
+      <h4>Ferie e permessi</h4>
+      <p>Consulta il tuo saldo ferie.</p>
+    </div>
+    <i class="bi bi-calendar-check"></i>
+  </summary>
+
+  @if (dettaglioUtente) {
+
+    <div class="account-dati">
+
+      <div class="dato-profilo">
+        <label>Giorni ferie annuali</label>
+        <p>{{ dettaglioUtente.giorniFerieMassimi }}</p>
+      </div>
+
+      <div class="dato-profilo">
+        <label>Giorni ferie rimanenti</label>
+        <p>{{ dettaglioUtente.giorniFerieRimanenti }}</p>
+      </div>
+
+    </div>
+
+  } @else {
+    <p>Informazioni sulle ferie non disponibili.</p>
+  }
+
+</details>
+
+
+<!-- SICUREZZA -->
+<details 
+class="account-sezione"
+(toggle)="resetPasswordSeChiuso($event)">
+
+  <summary class="account-sezione-header">
+    <div>
+      <h4>Sicurezza</h4>
+      <p>Gestisci la password del tuo account.</p>
+    </div>
+    <i class="bi bi-shield-lock"></i>
+  </summary>
+
+  <form [formGroup]="formPassword" (ngSubmit)="cambiaPassword()">
+
+    <div class="account-dati">
+
+      <!-- PASSWORD ATTUALE -->
+      <div class="dato-profilo">
+        <label>Password attuale</label>
+
+        <div class="input-password">
+          <input
+            [type]="mostraPasswordAttuale ? 'text' : 'password'"
+            formControlName="passwordAttuale"
+            placeholder="Inserisci la password attuale">
+
+          <button
+            type="button"
+            (click)="mostraPasswordAttuale = !mostraPasswordAttuale">
+            <i [class]="mostraPasswordAttuale ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+
+      @if (passwordInviata &&
+     formPassword.controls.passwordAttuale.hasError('required')) {
+  <small class="text-danger">
+    Inserisci la password attuale.
+  </small>
+}
+      </div>
+
+      <!-- NUOVA PASSWORD -->
+      <div class="dato-profilo">
+        <label>Nuova password</label>
+
+        <div class="input-password">
+          <input
+            [type]="mostraNuovaPassword ? 'text' : 'password'"
+            formControlName="nuovaPassword"
+            placeholder="Inserisci la nuova password">
+
+          <button
+            type="button"
+            (click)="mostraNuovaPassword = !mostraNuovaPassword">
+            <i [class]="mostraNuovaPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+@if (passwordInviata &&
+     formPassword.controls.nuovaPassword.hasError('required')) {
+  <small class="text-danger">
+    Inserisci una nuova password.
+  </small>
+}
+
+@if (passwordInviata &&
+     formPassword.controls.nuovaPassword.hasError('minlength')) {
+  <small class="text-danger">
+    La password deve contenere almeno 8 caratteri.
+  </small>
+}
+      </div>
+
+      <!-- CONFERMA PASSWORD -->
+      <div class="dato-profilo">
+        <label>Conferma nuova password</label>
+
+        <div class="input-password">
+          <input
+            [type]="mostraConfermaPassword ? 'text' : 'password'"
+            formControlName="confermaPassword"
+            placeholder="Conferma la nuova password">
+
+          <button
+            type="button"
+            (click)="mostraConfermaPassword = !mostraConfermaPassword">
+            <i [class]="mostraConfermaPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+
+    @if (passwordInviata && passwordNonCoincidono) {
+  <small class="text-danger">
+    Le password non coincidono.
+  </small>
+}
+
+@if (passwordInviata &&
+     formPassword.controls.confermaPassword.hasError('required')) {
+  <small class="text-danger">
+    Conferma la nuova password.
+  </small>
+}
+      </div>
+
+    </div>
+
+    <div class="account-azioni">
+      <button type="submit" class="btn-salva">
+        <i class="bi bi-check-circle"></i>
+        Cambia password
+      </button>
+    </div>
+
+  </form>
+
+</details>
+
+
+ </section>
+
+  }
+
+</main>

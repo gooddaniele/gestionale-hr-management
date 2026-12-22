@@ -1,0 +1,174 @@
+
+<div class="login-page">
+
+  <!-- SEZIONE SINISTRA: BRANDING -->
+  <section class="brand-section">
+
+    <div class="brand-logo">
+      <span class="logo-icon">▤</span>
+      <span>Organizer</span>
+    </div>
+
+    <div class="brand-content">
+      <h1>Ogni cosa al suo posto.</h1>
+
+      <p>
+        Organizza, pianifica e gestisci il tuo lavoro
+        quotidiano in un unico spazio.
+      </p>
+
+      <div class="brand-illustration">
+        <div class="notebook">
+          <div class="notebook-binding"></div>
+          <div class="notebook-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="decorative-pen">✎</div>
+        <div class="decorative-star">✦</div>
+      </div>
+
+      <div class="brand-message">
+        <span>✦</span>
+        <span>La semplicità incontra l'organizzazione.</span>
+      </div>
+    </div>
+
+    <footer class="brand-footer">
+      © 2026 Organizer · Gestionale aziendale
+    </footer>
+
+  </section>
+
+  <!-- SEZIONE DESTRA: LOGIN -->
+  <section class="login-section">
+
+    <div class="login-card">
+
+      <div class="login-heading">
+        <span class="welcome-icon">⌂</span>
+        <h2>Bentornato!</h2>
+        <p>Accedi al tuo spazio di lavoro.</p>
+      </div>
+
+      <div class="login-info">
+        <span>ⓘ</span>
+        <p>Inserisci le tue credenziali aziendali per continuare.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="accedi()">
+
+        <!-- EMAIL -->
+        <div class="mb-3">
+
+          <label class="form-label">
+            Email aziendale
+
+            <div class="input-container">
+              <span class="input-icon">✉</span>
+
+              <input
+                class="form-control"
+                formControlName="email"
+                type="email"
+                placeholder="nome@azienda.it"
+                [class.is-invalid]="
+                  loginForm.get('email')?.invalid &&
+                  loginForm.get('email')?.touched
+                ">
+            </div>
+          </label>
+
+          @if (loginForm.get('email')?.hasError('required') &&
+          loginForm.get('email')?.touched) {
+            <small class="text-danger">
+              L'email è obbligatoria!
+            </small>
+          }
+
+          @if (loginForm.get('email')?.hasError('email') &&
+          loginForm.get('email')?.touched) {
+            <small class="text-danger">
+              L'email deve essere valida!
+            </small>
+          }
+
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="mb-4">
+
+          <label class="form-label">
+            Password
+
+            <div class="password-container">
+
+              <span class="input-icon">♙</span>
+
+              <input
+                class="form-control"
+                formControlName="password"
+                [type]="mostraPassword ? 'text' : 'password'"
+                placeholder="Inserisci la password"
+                [class.is-invalid]="
+                  loginForm.get('password')?.invalid &&
+                  loginForm.get('password')?.touched
+                ">
+
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="mostraPassword ? 'Nascondi password' : 'Mostra password'">
+                {{ mostraPassword ? '🙈' : '👁️' }}
+              </button>
+
+            </div>
+          </label>
+
+          @if (loginForm.get('password')?.hasError('required') &&
+          loginForm.get('password')?.touched) {
+            <small class="text-danger">
+              Password obbligatoria!
+            </small>
+          }
+
+        </div>
+        <!--PASSWORD DIMENTICATA-->
+       <div class="password-dimenticata text-end mb-3">
+       <span>Password dimenticata? Clicca qui!</span>
+       </div>
+
+        <!-- ACCEDI -->
+        <button
+          type="submit"
+          class="btn-login"
+          [disabled]="loginForm.invalid">
+
+          <span>Accedi</span>
+          <span class="login-arrow">→</span>
+
+        </button>
+
+        <div class="registrazione-link">
+          <p>
+            Non hai un account?
+            <a routerLink="/registrazione">Registrati</a>
+          </p>
+        </div>
+
+      </form>
+
+      <div class="login-security">
+        <span>♧</span>
+        Accesso riservato al personale autorizzato.
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

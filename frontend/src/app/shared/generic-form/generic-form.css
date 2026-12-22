@@ -1,0 +1,241 @@
+
+/* SFONDO OSCURATO */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  background: rgba(45, 38, 30, 0.50);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+
+  padding: 20px;
+}
+
+/* FINESTRA MODALE */
+.modal-overlay form {
+  width: 100%;
+  max-width: 480px;
+
+  padding: 40px;
+
+  background: linear-gradient(
+    145deg,
+    #fffdf8,
+    #f1e8d9
+  );
+
+  border: 1px solid #e8dccb;
+  border-radius: 24px;
+
+  /* Effetto rilievo */
+  box-shadow:
+    12px 12px 30px rgba(0, 0, 0, 0.25),
+    -5px -5px 15px rgba(255, 255, 255, 0.5);
+
+  animation: comparsa 0.35s ease;
+}
+
+/* ANIMAZIONE DI APERTURA */
+@keyframes comparsa {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ETICHETTE */
+.form-label {
+  display: block;
+
+  margin-top: 15px;
+  margin-bottom: 8px;
+
+  color: #76634f;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* CAMPI INPUT */
+.form-control {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+
+  background-color: #faf6ef;
+
+  border: 1px solid #ddcdb8;
+  border-radius: 12px;
+
+  color: #5e5143;
+  font-size: 15px;
+
+  transition: all 0.3s ease;
+
+  box-shadow:
+    inset 2px 2px 5px rgba(120, 100, 75, 0.08);
+}
+
+/* FOCUS INPUT */
+.form-control:focus {
+  outline: none;
+
+  border-color: #b69a78;
+  background-color: #fffdf9;
+
+  box-shadow:
+    0 0 0 3px rgba(182, 154, 120, 0.18),
+    inset 2px 2px 4px rgba(120, 100, 75, 0.05);
+}
+
+/* CONTENITORE PULSANTI */
+.form-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  margin-top: 15px;
+}
+
+/* PULSANTI */
+.btn-solid {
+  padding: 12px 25px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    #c8ad8d,
+    #a98d6d
+  );
+
+  color: #fffdf8;
+
+  font-weight: 600;
+  letter-spacing: 0.4px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  box-shadow:
+    4px 4px 9px rgba(120, 100, 75, 0.22);
+}
+
+/* HOVER */
+.btn-solid:hover {
+  background: linear-gradient(
+    145deg,
+    #b99b78,
+    #947858
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    5px 7px 12px rgba(120, 100, 75, 0.25);
+}
+
+/* CLICK */
+.btn-solid:active {
+  transform: translateY(1px);
+
+  box-shadow:
+    inset 2px 2px 5px rgba(80, 60, 40, 0.2);
+}
+
+/* PULSANTE ANNULLA */
+.btn-cancel {
+  background: linear-gradient(
+    145deg,
+    #d8cbb9,
+    #b9a58c
+  );
+
+  color: #5e5143;
+}
+
+.btn-cancel:hover {
+  background: linear-gradient(
+    145deg,
+    #c9b9a3,
+    #aa967b
+  );
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+  .modal-overlay form {
+    padding: 25px 20px;
+  }
+
+  .form-buttons {
+    gap: 8px;
+  }
+
+  .btn-solid {
+    padding: 10px 18px;
+  }
+}
+/* ==============================
+   FORM INLINE - PAGINA PROFILO
+============================== */
+
+.form-inline-container {
+  width: 100%;
+  display: block;
+  padding: 0;
+  background: transparent;
+}
+
+.form-inline-container form {
+  width: 100%;
+  max-width: 100%;
+  padding: 25px;
+
+  background: #fffdf8;
+  border: 1px solid #e8dccb;
+  border-radius: 14px;
+
+  box-shadow: 0 3px 12px rgba(73, 52, 38, 0.07);
+  animation: none;
+}
+
+/* Pulsanti */
+
+.form-inline-container form button {
+  margin-top: 12px;
+}
+
+.form-inline-container form button + button {
+  margin-left: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+  .form-inline-container form {
+    padding: 20px 15px;
+  }
+
+  .form-inline-container form button {
+    width: 100%;
+    margin-left: 0;
+  }
+}

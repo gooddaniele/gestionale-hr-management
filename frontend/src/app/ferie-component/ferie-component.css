@@ -1,0 +1,51 @@
+.ferie-page {
+  min-height: calc(100vh - 75px);
+  background-color: #F7F2ED;
+  color: #493329;
+}
+.page-header h1 {
+  color: #493329;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #765442;
+  margin-bottom: 0;
+}
+.ferie-select {
+  display: inline-block;
+  padding: 8px 32px 8px 14px;
+  border: 1px solid #D8C9B5;
+  border-radius: 12px;
+  background-color: #F5EFE6;
+  color: #6F5B45;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.ferie-select:hover {
+  background-color: #EEE3D5;
+  border-color: #C5AE91;
+}
+
+.ferie-select:focus {
+  background-color: #F1E7DA;
+  border-color: #B99D7B;
+  box-shadow: 0 0 0 3px rgba(185, 157, 123, 0.15);
+}
+
+.ferie-select option {
+  background-color: #FAF7F2;
+  color: #6F5B45;
+  font-size: 13px;
+}
+
+.ferie-select:active {
+  background-color: #E9DCCB;
+}

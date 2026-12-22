@@ -1,0 +1,473 @@
+
+/* ==============================
+   NAVBAR PRINCIPALE
+================================ */
+
+.navbar {
+  width: 100%;
+  min-height: 75px;
+
+  background: linear-gradient(
+    90deg,
+    #493729 0%,
+    #563F30 100%
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 30px;
+  box-sizing: border-box;
+
+  color: #FBF9F5;
+
+  box-shadow: 0 3px 12px rgba(73, 55, 41, 0.13);
+
+  position: relative;
+  z-index: 100;
+}
+
+/* ==============================
+   LOGO
+================================ */
+
+.navbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #FBF9F5;
+}
+
+.navbar-brand h2 {
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  color: #FBF9F5;
+}
+
+.navbar-brand span {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+
+  color: #D3C0AB;
+}
+
+/* ==============================
+   ELEMENTI A DESTRA
+================================ */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+/* ==============================
+   NOTIFICHE
+================================ */
+
+.notification-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.notification-btn {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: transparent;
+  color: #F5F0E7;
+
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.notification-btn:hover {
+  background-color: rgba(245, 240, 231, 0.12);
+}
+
+.notification-icon {
+  font-size: 21px;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 1px;
+  right: 0;
+
+  min-width: 17px;
+  height: 17px;
+
+  padding: 0 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #C65B50;
+  color: #FFFFFF;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  border-radius: 20px;
+  border: 2px solid #493729;
+}
+
+/* ==============================
+   PANNELLO NOTIFICHE
+================================ */
+
+.notification-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: 320px;
+  max-width: calc(100vw - 24px);
+
+  background-color: #FBF9F5;
+  color: #493729;
+
+  border: 1px solid #E8DED0;
+  border-radius: 13px;
+
+  padding: 20px;
+
+  box-shadow: 0 10px 30px rgba(73, 55, 41, 0.16);
+
+  z-index: 1000;
+}
+
+.notification-panel h3 {
+  margin: 0 0 15px;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  color: #493729;
+}
+
+.notification-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 13px 0;
+
+  border-bottom: 1px solid #EEE7DD;
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.notification-item strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: #493729;
+}
+
+.notification-item span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #9A8878;
+}
+
+/* ==============================
+   PROFILO UTENTE
+================================ */
+
+.profile-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 6px 9px;
+
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  color: #FBF9F5;
+  font: inherit;
+  text-align: left;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.user-profile:hover {
+  background-color: rgba(245, 240, 231, 0.10);
+  border-color: rgba(245, 240, 231, 0.10);
+}
+
+/* FOTO PROFILO */
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+  border: 2px solid #C8B79F;
+
+  background-color: #E9DFCE;
+  color: #493729;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  display: block;
+}
+
+/* NOME E RUOLO */
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-info strong {
+  color: #FBF9F5;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.user-info span {
+  color: #C8B79F;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* FRECCIA */
+
+.profile-arrow {
+  color: #C8B79F;
+  font-size: 19px;
+  margin-left: 2px;
+
+  transition: transform 0.2s ease;
+}
+
+.user-profile:hover .profile-arrow {
+  color: #FFFFFF;
+}
+
+/* ==============================
+   MENU PROFILO
+================================ */
+
+.profile-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+
+  width: 280px;
+  max-width: calc(100vw - 24px);
+
+  padding: 20px;
+
+  background-color: #FBF9F5;
+  color: #493729;
+
+  border: 1px solid #E8DED0;
+  border-radius: 13px;
+
+  box-shadow: 0 10px 30px rgba(73, 55, 41, 0.16);
+
+  z-index: 1000;
+}
+
+.profile-panel h3 {
+  margin: 0 0 16px;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  color: #493729;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.profile-details strong {
+  font-size: 14px;
+  font-weight: 650;
+  color: #493729;
+}
+
+.profile-details span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #806B59;
+  overflow-wrap: anywhere;
+}
+
+/* PULSANTE PROFILO */
+
+.profile-page-btn {
+  width: 100%;
+  padding: 11px 16px;
+  margin-top: 18px;
+
+  background-color: #76563F;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.profile-page-btn:hover {
+  background-color: #493729;
+  box-shadow: 0 3px 9px rgba(73, 55, 41, 0.16);
+}
+
+.profile-page-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==============================
+   PULSANTE LOGOUT
+================================ */
+
+.logout-btn {
+  padding: 9px 18px;
+
+  background-color: rgba(245, 240, 231, 0.05);
+  color: #F5F0E7;
+
+  border: 1px solid rgba(200, 183, 159, 0.55);
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.logout-btn:hover {
+  background-color: #76563F;
+  border-color: #C8B79F;
+  color: #FFFFFF;
+}
+
+/* ==============================
+   ACCESSIBILITÀ
+================================ */
+
+.notification-btn:focus-visible,
+.user-profile:focus-visible,
+.logout-btn:focus-visible,
+.profile-page-btn:focus-visible {
+  outline: 2px solid #C8B79F;
+  outline-offset: 3px;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+
+  .navbar {
+    min-height: 68px;
+    padding: 0 12px;
+  }
+
+  .navbar-brand h2 {
+    font-size: 20px;
+  }
+
+  .navbar-brand span {
+    font-size: 9px;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+
+  .user-profile {
+    padding: 4px;
+  }
+
+  .user-info,
+  .profile-arrow {
+    display: none;
+  }
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logout-btn {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .notification-panel {
+    right: -55px;
+  }
+
+  .profile-panel {
+    right: -45px;
+  }
+
+}
+.notification-icon {
+  display: block;
+  color: #F5F0E7;
+  transition: transform 0.25s ease;
+}
+
+.notification-btn:hover .notification-icon {
+  transform: rotate(-10deg);
+}

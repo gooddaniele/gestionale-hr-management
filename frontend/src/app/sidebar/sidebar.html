@@ -1,0 +1,47 @@
+
+<aside class="sidebar">
+
+  <nav class="nav flex-column">
+
+    <a
+      class="nav-link"
+      routerLink="/dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+
+      <span class="nav-indicator"></span>
+      Dashboard
+    </a>
+
+    @if (visualizzaDipendenti) {
+      <a
+        class="nav-link"
+        routerLink="dipendenti"
+        routerLinkActive="active">
+
+        <span class="nav-indicator"></span>
+        Dipendenti
+      </a>
+    }
+
+    <a
+      class="nav-link"
+      routerLink="/presenze"
+      routerLinkActive="active">
+
+      <span class="nav-indicator"></span>
+      Presenze
+    </a>
+
+    <a
+      class="nav-link"
+      routerLink="/ferie"
+      routerLinkActive="active">
+
+      <span class="nav-indicator"></span>
+      Ferie e Malattie
+    </a>
+
+  </nav>
+
+</aside>

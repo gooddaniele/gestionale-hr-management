@@ -1,0 +1,174 @@
+
+<nav class="navbar">
+
+  <!-- LOGO -->
+  <div class="navbar-brand">
+    <h2>Organizer</h2>
+    <span>Gestionale aziendale</span>
+  </div>
+
+  <!-- ELEMENTI A DESTRA -->
+  <div class="navbar-actions">
+
+    <!-- NOTIFICHE -->
+    <div class="notification-container">
+
+      <button
+        type="button"
+        class="notification-btn"
+        aria-label="Notifiche"
+        [attr.aria-expanded]="mostraNotifiche"
+        (click)="toggleNotifiche()">
+
+        <svg
+  class="notification-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="23"
+  height="23"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true">
+
+  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+  <path d="M10 21h4"/>
+
+</svg>
+
+        @if(numeroNotificheNonLette > 0) {
+          <span class="notification-badge">
+            {{ numeroNotificheNonLette }}
+          </span>
+        }
+
+      </button>
+
+      <!-- PANNELLO NOTIFICHE -->
+      @if (mostraNotifiche) {
+        <div class="notification-panel">
+
+          <h3>Notifiche</h3>
+
+          <div class="notification-item">
+            <strong>Nuova comunicazione</strong>
+            <span>Hai ricevuto una nuova comunicazione.</span>
+          </div>
+
+          <div class="notification-item">
+            <strong>Richiesta ferie</strong>
+            <span>È presente una nuova richiesta.</span>
+          </div>
+
+          <div class="notification-item">
+            <strong>Promemoria</strong>
+            <span>Controlla le attività della giornata.</span>
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+    <!-- PROFILO UTENTE -->
+    <div
+      class="profile-container"
+      (mouseenter)="mostraProfilo = true"
+      (mouseleave)="mostraProfilo = false">
+
+      <button
+        type="button"
+        class="user-profile"
+        aria-label="Apri menu profilo"
+        [attr.aria-expanded]="mostraProfilo">
+
+        <!-- FOTO PROFILO O INIZIALI -->
+        <span class="user-avatar">
+
+          @if (fotoProfilo) {
+            <img
+              [src]="fotoProfilo"
+              [alt]="'Foto di ' + utente?.nome">
+          } @else {
+            {{ utente?.nome?.charAt(0) }}{{ utente?.cognome?.charAt(0) }}
+          }
+
+        </span>
+
+        <!-- NOME E RUOLO -->
+        <span class="user-info">
+
+          <strong>
+            {{ utente?.nome }} {{ utente?.cognome }}
+          </strong>
+
+          <span>
+            @switch (utente?.ruoloId) {
+              @case (1) { Amministratore }
+              @case (2) { Manager }
+              @case (3) { Dipendente }
+              @default { Ruolo non riconosciuto }
+            }
+          </span>
+
+        </span>
+
+        <span class="profile-arrow">⌄</span>
+
+      </button>
+
+      <!-- MENU PROFILO -->
+      @if (mostraProfilo) {
+        <div class="profile-panel">
+
+          <h3>Il mio profilo</h3>
+
+          <div class="profile-details">
+
+            <strong>
+              {{ utente?.nome }} {{ utente?.cognome }}
+            </strong>
+
+            <span>{{ utente?.email }}</span>
+
+            <span>
+              Ruolo:
+              @switch (utente?.ruoloId) {
+                @case (1) { Amministratore }
+                @case (2) { Manager }
+                @case (3) { Dipendente }
+                @default { Non riconosciuto }
+              }
+            </span>
+
+          </div>
+
+          <button
+            type="button"
+            class="profile-page-btn"
+            (click)="apriProfilo()">
+
+            Visualizza Profilo
+
+          </button>
+
+        </div>
+      }
+
+    </div>
+
+    <!-- LOGOUT -->
+    <button
+      type="button"
+      class="logout-btn"
+      (click)="esci()">
+
+      Esci
+
+    </button>
+
+  </div>
+
+</nav>

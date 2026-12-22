@@ -1,0 +1,500 @@
+
+/* ==============================
+   COLORI E IMPOSTAZIONI GENERALI
+============================== */
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #F5F0E7;
+  color: #493729;
+}
+
+
+/* ==============================
+   SEZIONE SINISTRA - BRANDING
+============================== */
+
+.brand-section {
+  background: linear-gradient(145deg, #493729, #76563F);
+  color: #F5F0E7;
+  padding: 45px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Logo */
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #E9DFCE;
+  color: #493729;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+/* Contenuto */
+
+.brand-content {
+  max-width: 520px;
+  margin: auto 0;
+}
+
+.brand-content h1 {
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.brand-content p {
+  color: #E0D2BF;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 430px;
+}
+
+/* Illustrazione block notes */
+
+.brand-illustration {
+  height: 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+.notebook {
+  width: 180px;
+  height: 220px;
+  background: #E9DFCE;
+  border-radius: 12px;
+  transform: rotate(-7deg);
+  box-shadow: 15px 20px 35px rgba(0, 0, 0, 0.25);
+  position: relative;
+  padding: 45px 25px 20px;
+}
+
+.notebook-binding {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 24px;
+  border-bottom: 2px solid #C8B79F;
+}
+
+.notebook-binding::before {
+  content: '';
+  position: absolute;
+  inset: 8px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 17px,
+    #76563F 17px 21px,
+    transparent 21px 34px
+  );
+}
+
+.notebook-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.notebook-lines span {
+  height: 2px;
+  background-color: #C8B79F;
+  width: 100%;
+}
+
+.notebook-lines span:nth-child(2) {
+  width: 80%;
+}
+
+.notebook-lines span:nth-child(4) {
+  width: 65%;
+}
+
+.decorative-pen {
+  position: absolute;
+  font-size: 70px;
+  color: #D9C4A8;
+  right: 20%;
+  bottom: 15px;
+  transform: rotate(-35deg);
+}
+
+.decorative-star {
+  position: absolute;
+  color: #E9DFCE;
+  font-size: 35px;
+  top: 20px;
+  right: 25%;
+}
+
+/* Messaggio e footer */
+
+.brand-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #E9DFCE;
+  font-size: 14px;
+}
+
+.brand-footer {
+  font-size: 12px;
+  color: #D0BFA9;
+  text-align: center;
+}
+
+
+/* ==============================
+   SEZIONE DESTRA - LOGIN
+============================== */
+
+.login-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 30px;
+  background-color: #F5F0E7;
+}
+
+/* Card */
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Titolo */
+
+.login-heading {
+  margin-bottom: 30px;
+}
+
+.welcome-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  background-color: #E9DFCE;
+  border-radius: 15px;
+  color: #76563F;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.login-heading h2 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #493729;
+  margin-bottom: 8px;
+}
+
+.login-heading p {
+  color: #897966;
+  font-size: 15px;
+}
+
+/* Messaggio informativo */
+
+.login-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background-color: #E9DFCE;
+  border-radius: 10px;
+  margin-bottom: 28px;
+  color: #654B37;
+  font-size: 13px;
+}
+
+.login-info p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Label */
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: #493729;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+/* Campi input */
+
+.input-container,
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 50px;
+  background-color: #FFFCF7;
+  border: 1px solid #D5C6B2;
+  border-radius: 10px;
+  padding: 12px 45px;
+  color: #493729;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.form-control::placeholder {
+  color: #A99A88;
+}
+
+.form-control:focus {
+  border-color: #76563F;
+  box-shadow: 0 0 0 3px rgba(118, 86, 63, 0.12);
+  outline: none;
+}
+
+/* Icone input */
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  color: #8B725C;
+  font-size: 17px;
+  z-index: 2;
+}
+
+/* Pulsante mostra password */
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: #76563F;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+/* Errori */
+
+.text-danger {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* Pulsante accedi */
+
+.btn-login {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #76563F, #493729);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.25s ease;
+}
+
+.btn-login:hover {
+  background: #493729;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(73, 55, 41, 0.2);
+}
+
+.login-arrow {
+  font-size: 20px;
+}
+
+/* Sicurezza */
+
+.login-security {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  color: #998875;
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* ==============================
+   RESPONSIVE - TABLET
+============================== */
+
+@media (max-width: 900px) {
+
+  .login-page {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .brand-section {
+    padding: 30px 7%;
+  }
+
+  .brand-content h1 {
+    font-size: 34px;
+  }
+
+  .brand-illustration {
+    transform: scale(0.85);
+  }
+
+}
+
+
+/* ==============================
+   RESPONSIVE - SMARTPHONE
+============================== */
+
+@media (max-width: 650px) {
+
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-section {
+    min-height: 250px;
+    padding: 25px;
+  }
+
+  .brand-logo {
+    font-size: 23px;
+  }
+
+  .brand-content {
+    margin: 35px 0 15px;
+  }
+
+  .brand-content h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+  }
+
+  .brand-content p {
+    font-size: 14px;
+  }
+
+  .brand-illustration {
+    display: none;
+  }
+
+  .brand-message {
+    margin-top: 20px;
+    font-size: 12px;
+  }
+
+  .brand-footer {
+    margin-top: 25px;
+  }
+
+  .login-section {
+    padding: 40px 25px;
+  }
+
+  .login-heading h2 {
+    font-size: 29px;
+  }
+
+}
+
+
+/* ==============================
+   SCHERMI MOLTO PICCOLI
+============================== */
+
+@media (max-width: 380px) {
+
+  .brand-section {
+    padding: 20px;
+  }
+
+  .login-section {
+    padding: 30px 18px;
+  }
+
+  .login-heading h2 {
+    font-size: 26px;
+  }
+
+}
+
+.registrazione-link {
+  text-align: center;
+  margin-top: 22px;
+}
+
+.registrazione-link p {
+  color: #76563F;
+  font-size: 14px;
+}
+
+.registrazione-link a {
+  color: #493729;
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.registrazione-link a:hover {
+  text-decoration: underline;
+}
+.btn-login:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* PASSWORD DIMENTICATA */
+
+.password-dimenticata {
+  text-align: right;
+  margin-bottom: 15px;
+}
+
+.password-dimenticata span {
+  color: #000000;
+  font-size: 0.9rem;
+  font-weight: 500;
+}

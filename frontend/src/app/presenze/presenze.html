@@ -1,0 +1,52 @@
+<main class="presenze-container">
+
+  <header class="presenze-header">
+    <h1>Presenze</h1>
+    <p>Consulta le presenze e le ore lavorate dei dipendenti.</p>
+  </header>
+<section class="riepilogo-presenze">
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-md-6">
+  <app-generic-card 
+  [titolo]="'Riepilogo Presenze'"
+  [sottotitolo]="'Situazione dei dipendenti presenti in azienda'">
+<span>Dipendenti Presenti</span>
+<h3 class="mt-2 mb-0 fw-bold">
+  {{ elencoPresenze.length }}
+</h3>
+ </app-generic-card>
+</div>
+<div class="col-12 col-md-6">
+ <app-generic-card
+ [titolo]="'Ore Lavorate'"
+ [sottotitolo]="dipendenteSelezionato ? dipendenteSelezionato.nome + ' ' + dipendenteSelezionato.cognome : 'Seleziona un Dipendente'">
+ @if(dipendenteSelezionato){
+ <h3 class="mt-2 mb-0 fw-bold">
+  {{ dipendenteSelezionato.oreLavorate }}
+</h3>
+ } @else {
+  <p>Seleziona un Dipendente dalla Tabella</p>
+ }
+</app-generic-card>
+</div>
+</div>
+<div class="lista-presenze">
+<label>Filtra per Data</label>
+<input
+type="date"
+class="form-control"
+[value]="dataSelezionata"
+(change)="cambiaData($any($event.target).value)">
+</div>
+<app-generic-table
+class="tabella-presenze"
+[colonne]="colonne"
+[elenco]="elencoPresenze"
+(rigaSelezionata)="selezionaDipendente($event)"
+[elementoSelezionato]="dipendenteSelezionato"
+[caricamento]="caricamento"
+[messaggioErrore]="messaggioErrore"
+[messaggioVuoto]="'Nessun dipendente presente in questa giornata'">
+</app-generic-table>
+</section>
+</main> 

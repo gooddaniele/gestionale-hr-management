@@ -1,0 +1,118 @@
+
+<div class="registrazione-container">
+  <div class="registrazione-card">
+
+    <h1>Organizer</h1>
+    <h2>Crea il tuo account!</h2>
+    <p>Richiesta di Registrazione</p>
+
+    <form [formGroup]="registrazioneForm" (ngSubmit)="registrati()">
+
+      <!-- NOME -->
+      <div class="form-group">
+        <label>
+          Nome
+          <input
+            type="text"
+            formControlName="nome"
+            placeholder="Inserisci il tuo Nome"
+            class="form-control"
+            [class.is-invalid]="registrazioneForm.get('nome')?.invalid && (registrazioneForm.get('nome')?.touched)">
+        </label>
+      </div>
+
+      <!-- COGNOME -->
+      <div class="form-group">
+        <label>
+          Cognome
+          <input
+            type="text"
+            formControlName="cognome"
+            placeholder="Inserisci il tuo Cognome"
+            class="form-control"
+            [class.is-invalid]="registrazioneForm.get('cognome')?.invalid && (registrazioneForm.get('cognome')?.touched)">
+        </label>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <label>Email</label>
+        <input
+          #emailInput
+          type="email"
+          formControlName="email"
+          placeholder="Inserisci la tua email"
+          class="form-control"
+          [class.is-invalid]="registrazioneForm.get('email')?.invalid && (registrazioneForm.get('email')?.touched)">
+
+        <small #errorEmail class="error-message"></small>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <label>Password</label>
+
+        <div class="password-input-wrapper">
+          <input
+            type="password"
+            class="form-control"
+            [class.is-invalid]="registrazioneForm.get('password')?.invalid && (registrazioneForm.get('password')?.touched)"
+            [type]="mostraPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Crea una password">
+
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePassword()"
+            [attr.aria-label]="mostraPassword ? 'Nascondi password' : 'Mostra password'">
+            {{ mostraPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- CONFERMA PASSWORD -->
+      <div class="form-group">
+        <label>Conferma password</label>
+
+        <div class="password-input-wrapper">
+          <input
+            class="form-control"
+            [class.is-invalid]="registrazioneForm.hasError('passwordMismatch')"
+            [type]="mostraConfermaPassword ? 'text' : 'password'"
+            formControlName="confermaPassword"
+            placeholder="Ripeti la password">
+
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="toggleConfermaPassword()"
+            [attr.aria-label]="mostraConfermaPassword ? 'Nascondi password' : 'Mostra password'">
+            {{ mostraConfermaPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+
+        <small
+          class="error-message"
+          *ngIf="registrazioneForm.hasError('passwordMismatch')">
+          La password non corrisponde
+        </small>
+      </div>
+
+      <!-- PULSANTE -->
+     <button
+      type="submit"
+      class="btn-registrazione"
+     [disabled]="registrazioneForm.invalid">
+     Conferma Registrazione
+     </button>
+
+    </form>
+
+    <div class="login-link">
+      Hai già un Account?
+      <a routerLink="/">Accedi</a>
+    </div>
+
+  </div>
+</div>

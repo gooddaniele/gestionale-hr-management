@@ -1,0 +1,126 @@
+
+/* ==============================
+   CONTENITORE TABELLA
+================================ */
+
+.tabella-organizer {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  background-color: #FBF9F5;
+  border: 1px solid #E8DED0;
+  box-shadow: 0 4px 15px rgba(73, 55, 41, 0.05);
+}
+
+/* ==============================
+   TABELLA
+================================ */
+
+.tabella-organizer .table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  background-color: #FBF9F5;
+}
+
+/* ==============================
+   INTESTAZIONE
+================================ */
+
+.tabella-organizer .table thead th {
+  background-color: #F0E9DF;
+  color: #806B59;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 16px;
+  border-bottom: 1px solid #E2D6C7;
+  white-space: nowrap;
+}
+
+/* ==============================
+   CELLE
+================================ */
+
+.tabella-organizer .table tbody td {
+  padding: 16px;
+  color: #66584D;
+  font-size: 14px;
+  font-weight: 400;
+  border-bottom: 1px solid #EEE7DD;
+  vertical-align: middle;
+  background-color: #FBF9F5;
+}
+
+/* ==============================
+   RIGHE
+================================ */
+
+.tabella-organizer .table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+/* Hover */
+
+.tabella-organizer .table-hover tbody tr:hover > * {
+  background-color: #F3EDE4 !important;
+  color: #493729;
+}
+
+/* Riga selezionata */
+
+.tabella-organizer .table tbody tr.table-active > * {
+  background-color: #EDE2D5 !important;
+  color: #493729;
+}
+
+/* Ultima riga */
+
+.tabella-organizer .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==============================
+   MESSAGGI
+================================ */
+
+.tabella-organizer .text-center {
+  color: #9A8878;
+  font-size: 14px;
+  padding: 25px 16px !important;
+}
+
+/* Errore */
+
+.tabella-organizer .alert-danger {
+  background-color: #F8EAE5;
+  border: 1px solid #EBD0C5;
+  color: #80563D;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+
+  .tabella-organizer .table {
+    font-size: 13px;
+  }
+
+  .tabella-organizer .table thead th {
+    padding: 13px;
+    font-size: 11px;
+  }
+
+  .tabella-organizer .table tbody td {
+    padding: 13px;
+    font-size: 13px;
+  }
+
+}
