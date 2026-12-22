@@ -8,7 +8,7 @@
 		<version>4.1.3</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>inbisStage</groupId>
+	<groupId>com</groupId>
 	<artifactId>gestionale</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>

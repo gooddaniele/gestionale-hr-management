@@ -19,7 +19,7 @@
 
 # Configurazioni Spring locali
 **/application.properties
-
+**/target/
 # File temporanei
 *.log
 .DS_Store
