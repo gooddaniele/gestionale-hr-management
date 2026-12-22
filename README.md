@@ -4,8 +4,6 @@
 
 Applicazione web full stack per la gestione del personale aziendale, progettata per centralizzare anagrafiche dei dipendenti, presenze, timbrature, richieste di ferie e autorizzazioni degli utenti.
 
-Il progetto è presentato come parte di un portfolio professionale da **Full Stack Developer** e dimostra l'integrazione tra un frontend Angular, un backend REST sviluppato in Java con Spring Boot e un database relazionale MySQL.
-
 ## Funzionalità
 
 | Modulo | Funzionalità |
@@ -31,8 +29,6 @@ Le funzionalità comprendono sia le interfacce frontend sia le operazioni espost
 | API | REST, JSON, Swagger UI / OpenAPI |
 | Build e test | Maven Wrapper, npm, Angular CLI, Vitest, infrastruttura di test Spring Boot |
 | Supporto allo sviluppo | Lombok, Prettier |
-
-Le versioni riportate corrispondono alle dipendenze dichiarate nei file di configurazione del progetto.
 
 ## Architettura
 
