@@ -155,7 +155,7 @@ public class DataInitializer {
             utente.setNome("Admin");
             utente.setCognome("Test");
             utente.setEmail("admin@test.com");
-            utente.setPassword(passwordEncoder.encode("adminTest"));
+            utente.setPassword(passwordEncoder.encode("XXX"));
             utente.setAttivo(true);
             utente.setRuolo(admin);
             utenteRepository.save(utente);
@@ -164,7 +164,7 @@ public class DataInitializer {
             u2.setNome("user1");
             u2.setCognome("user11");
             u2.setEmail("user@string.com");
-            u2.setPassword(passwordEncoder.encode("user1User"));
+            u2.setPassword(passwordEncoder.encode("XXX"));
             u2.setAttivo(true);
             u2.setRuolo(manager); 
             utenteRepository.save(u2);
