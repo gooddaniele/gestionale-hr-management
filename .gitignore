@@ -1,0 +1,26 @@
+# Backend
+**/target/
+
+# Frontend
+**/node_modules/
+**/.angular/
+**/dist/
+**/coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Credenziali
+.env
+.env.*
+!.env.example
+
+# Configurazioni Spring locali
+**/application.properties
+
+# File temporanei
+*.log
+.DS_Store
+Thumbs.db
